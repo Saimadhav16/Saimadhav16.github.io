@@ -1,0 +1,3181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060505" />
+  <title>Saimadhav Nooka | Software Engineer &amp; Java Full Stack Portfolio</title>
+  <meta
+    name="description"
+    content="Nooka Sai Madhav (Saimadhav Nooka) is a B.Tech IT student at MLRITM (2024–2027) and Java Full Stack & AI Developer in Hyderabad, building OA-Sense AI, MADX Technologies, and scalable web apps."
+  />
+  <!-- Google Fonts: Anton, Inter, Instrument Serif, JetBrains Mono, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#060505",
+            "ink-2": "#110E0E",
+            cream: "#F2ECE1",
+            muted: "#A39E95",
+            fire: "#E0222D",
+            paper: "#EFE7D6",
+          },
+          fontFamily: {
+            display: ["Anton", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            serif: ["Instrument Serif", "serif"],
+            mono: ["JetBrains Mono", "monospace"],
+            script: ["Great Vibes", "cursive"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --ink: #060505;
+      --ink-2: #110e0e;
+      --cream: #f2ece1;
+      --muted: #a39e95;
+      --fire: #e0222d;
+      --paper: #efe7d6;
+    }
+
+    html {
+      background-color: var(--ink);
+      color: var(--cream);
+      font-family: "Inter", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ink);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--fire);
+      color: var(--ink);
+    }
+
+    /* Custom thin dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ink);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b2424;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--fire);
+    }
+
+    /* Reusable Button Classes */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--fire);
+      padding: 0.72rem 1.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--cream);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(224, 34, 45, 0.65);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--fire);
+      outline-offset: 3px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(242, 236, 225, 0.2);
+      background-color: transparent;
+      padding: 0.72rem 1.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--cream);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--fire);
+      color: var(--fire);
+      background-color: rgba(224, 34, 45, 0.06);
+    }
+    .btn-ghost:focus-visible {
+      outline: 2px solid var(--fire);
+      outline-offset: 3px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes heroLetterUp {
+      from {
+        opacity: 0;
+        transform: translateY(42px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes marqueeLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-33.333%);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translateX(-33.333%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .marquee-track {
+      animation: marqueeLeft 30s linear infinite;
+    }
+    .marquee-track-reverse {
+      animation: marqueeRight 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-wrapper:hover .marquee-track-reverse {
+      animation-play-state: paused;
+    }
+
+    @keyframes floatSlow {
+      0% {
+        transform: translateY(0px);
+      }
+      100% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes spinOutline {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .spin-outline {
+      animation: spinOutline 36s linear infinite;
+    }
+
+    /* Hide scrollbar inside horizontal journey on mobile while keeping swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track,
+      .marquee-track-reverse,
+      .spin-outline {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ink text-cream antialiased">
+  <!-- ===================================================================== -->
+  <!-- 3. FLOATING PILL NAVBAR                                               -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-6xl -translate-x-1/2">
+    <nav
+      aria-label="Primary Navigation"
+      class="flex items-center justify-between rounded-full border border-cream/10 bg-ink-2/80 px-4 py-2.5 sm:px-6 shadow-[0_12px_40px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+    >
+      <!-- Left Initials -->
+      <a
+        href="#top"
+        id="nav-logo"
+        class="font-display text-2xl tracking-wider text-cream transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire"
+      >
+        SM.
+      </a>
+
+      <!-- Center Links (Desktop) -->
+      <ul class="hidden md:flex items-center gap-7" id="desktop-nav-links">
+        <li>
+          <a
+            href="#about"
+            data-nav-target="about"
+            class="nav-link relative py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+          >
+            About
+            <span class="nav-dot hidden absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-fire"></span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="#achievements"
+            data-nav-target="achievements"
+            class="nav-link relative py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+          >
+            Achievements
+            <span class="nav-dot hidden absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-fire"></span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="#projects"
+            data-nav-target="projects"
+            class="nav-link relative py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+          >
+            Projects
+            <span class="nav-dot hidden absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-fire"></span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="#skills"
+            data-nav-target="skills"
+            class="nav-link relative py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+          >
+            Skills
+            <span class="nav-dot hidden absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-fire"></span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="#contact"
+            data-nav-target="contact"
+            class="nav-link relative py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/80 transition-colors hover:text-cream"
+          >
+            Contact
+            <span class="nav-dot hidden absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-fire"></span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right Hire Me + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" class="btn-primary !px-4 !py-2 !text-xs sm:!px-5 sm:!py-2.5">
+          <span>Hire me</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-open"
+          aria-label="Open menu"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-cream/15 bg-ink/70 text-cream transition hover:border-fire hover:text-fire md:hidden"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Full-Screen Overlay Menu -->
+  <div
+    id="mobile-menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation"
+    class="fixed inset-0 z-[60] hidden flex-col justify-between bg-ink/98 p-6 backdrop-blur-2xl md:hidden"
+  >
+    <div class="flex items-center justify-between">
+      <span class="font-display text-2xl tracking-wider text-cream">SM.</span>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        aria-label="Close menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 text-cream hover:border-fire hover:text-fire"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="my-auto flex flex-col gap-5" id="mobile-nav-items">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="flex items-center justify-between border-t border-cream/10 pt-4 font-mono text-xs text-muted">
+      <span>HYDERABAD, INDIA</span>
+      <a href="#contact" class="mobile-nav-link text-fire underline underline-offset-4">HIRE ME →</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 4 & 5. HERO SECTION + HALFTONE DOT PORTRAIT                         -->
+    <!-- =================================================================== -->
+    <section
+      id="top"
+      class="relative flex min-h-screen flex-col justify-between overflow-hidden bg-ink pt-24 pb-8 px-4 sm:px-8"
+    >
+      <!-- Soft Fire-Red Radial Glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35 blur-[130px]"
+        style="background: radial-gradient(circle, rgba(224,34,45,0.68) 0%, rgba(224,34,45,0.12) 55%, transparent 75%);"
+      ></div>
+
+      <!-- Giant Background Word ("DEVELOPER") -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-[18%] left-1/2 z-0 flex w-full -translate-x-1/2 justify-center overflow-hidden select-none"
+      >
+        <div
+          id="hero-bg-word"
+          class="flex font-display text-[20vw] leading-[0.85] tracking-[-0.02em] uppercase"
+        ></div>
+      </div>
+
+      <!-- Four Corner Mono Labels -->
+      <div class="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-4 pt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted">
+        <div class="space-y-1">
+          <p class="text-cream">JAVA FULL STACK DEVELOPER</p>
+          <p>B.TECH IT STUDENT</p>
+        </div>
+        <div class="space-y-1 text-right">
+          <p class="text-cream">PORTFOLIO 2026</p>
+          <p class="inline-flex items-center justify-end gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-fire animate-pulse"></span>
+            <span id="hero-live-clock">HYDERABAD, INDIA --:-- IST</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Hero Content Grid -->
+      <div class="relative z-20 mx-auto my-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 py-8 lg:grid-cols-12">
+        <!-- Left Column: Handwritten Greeting, Stacked Name, Role, Tagline, CTAs -->
+        <div class="order-1 flex flex-col items-start lg:col-span-5">
+          <span class="mb-1 font-script text-3xl sm:text-4xl text-cream/90">Hello, I'm</span>
+          <h1 class="font-display text-[3.5rem] sm:text-[4.8rem] xl:text-[5.5rem] leading-[0.88] uppercase tracking-tight text-cream">
+            <span class="block" id="hero-first-name">SAIMADHAV</span>
+            <span class="block" id="hero-last-name">NOOKA</span>
+          </h1>
+          <p id="hero-role" class="mt-4 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-fire">
+            SOFTWARE ENGINEER &amp; JAVA FULL STACK DEVELOPER
+          </p>
+          <p id="hero-tagline" class="mt-3 max-w-md text-sm sm:text-[15px] leading-relaxed text-muted">
+            B.Tech IT undergraduate at MLRITM (2024–2027) building scalable Java &amp; Python backends, responsive web applications, and practical AI screening systems.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="#projects" class="btn-primary">
+              <span>View projects</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn-ghost">
+              <span>Hire me</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center Column: Interactive Halftone Glowing Dot Portrait -->
+        <div
+          id="portrait-slot"
+          class="order-2 relative mx-auto flex h-[330px] w-[280px] sm:h-[400px] sm:w-[340px] lg:col-span-4 lg:h-[440px] lg:w-[370px] items-center justify-center select-none"
+        >
+          <div class="pointer-events-none absolute inset-6 rounded-full bg-fire/20 blur-3xl"></div>
+          <canvas
+            id="portrait-canvas"
+            class="relative z-10 h-full w-full cursor-crosshair"
+            aria-label="Interactive halftone dot portrait"
+          ></canvas>
+          <span class="pointer-events-none absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cream/10 bg-ink-2/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
+            Halftone Matrix • Move Cursor
+          </span>
+        </div>
+
+        <!-- Right Column: Arrow Statement + 3 Hero Stats -->
+        <div class="order-3 flex flex-col justify-center lg:col-span-3">
+          <div class="mb-5 flex items-start gap-3">
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-fire/50 bg-fire/10 text-fire">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <p class="text-xs sm:text-sm leading-snug text-cream/90">
+              Turning ideas into intelligent, useful software products.
+            </p>
+          </div>
+
+          <div
+            id="hero-stats-list"
+            class="divide-y divide-cream/10 border-y border-cream/10"
+          >
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Scroll Cue + Social Icon Buttons -->
+      <div class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between pt-4">
+        <div class="hidden sm:block w-32 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+          MLRITM • 2027
+        </div>
+
+        <a
+          href="#about"
+          class="mx-auto sm:mx-0 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted transition-colors hover:text-cream"
+        >
+          <span>SCROLL</span>
+          <svg class="h-3.5 w-3.5 text-fire animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <div class="flex items-center gap-2.5" id="hero-socials">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. INFINITE MARQUEE RIBBON                                          -->
+    <!-- =================================================================== -->
+    <div class="marquee-wrapper relative overflow-hidden border-y border-cream/10 bg-ink py-4 select-none">
+      <div id="top-marquee-track" class="marquee-track flex w-max items-center gap-8">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 7. ABOUT SECTION (#about)                                           -->
+    <!-- =================================================================== -->
+    <section id="about" class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+      <!-- SectionLabel -->
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">01 / ABOUT ME</span>
+          </span>
+          <span class="text-muted">THE PERSON BEHIND THE WORK</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <h2 class="mb-8 font-mono text-xs uppercase tracking-[0.2em] text-muted">About me</h2>
+
+      <!-- Scroll-linked word-by-word reveal sentence -->
+      <p
+        id="about-reveal-sentence"
+        class="font-sans text-[1.85rem] sm:text-[2.7rem] lg:text-[3.35rem] font-medium leading-[1.15] tracking-tight"
+      ></p>
+
+      <!-- Two Columns: Bio + 2x2 Info Grid -->
+      <div class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="space-y-6 lg:col-span-6">
+          <p id="about-bio-text" class="text-base leading-relaxed text-muted"></p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#contact" class="btn-primary">
+              <span>Let's talk</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              id="about-github-link"
+              href="https://github.com/nookasaimadhav"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-ghost"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div
+            id="about-info-grid"
+            class="grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-cream/10 bg-cream/10 sm:grid-cols-2"
+          >
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. THE NUMBERS (#numbers)                                           -->
+    <!-- =================================================================== -->
+    <section id="numbers" class="mx-auto max-w-6xl px-4 py-16 sm:px-8 md:py-24">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">02 / THE NUMBERS</span>
+          </span>
+          <span class="text-muted">REAL RESULTS</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <div
+        id="numbers-grid"
+        class="grid grid-cols-2 divide-y divide-cream/10 border-y border-cream/10 md:grid-cols-5 md:divide-x md:divide-y-0"
+      >
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. THINK -> BUILD -> SHIP STICKY SCROLL STORY                       -->
+    <!-- =================================================================== -->
+    <section
+      id="story-section"
+      class="relative h-[260vh] md:h-[300vh] border-y border-cream/10 bg-ink"
+    >
+      <div class="sticky top-0 flex h-screen flex-col justify-between overflow-hidden px-4 py-20 sm:px-8">
+        <!-- Faint Rotating Circle Outline -->
+        <div
+          aria-hidden="true"
+          class="spin-outline pointer-events-none absolute top-1/2 left-1/2 h-[320px] w-[320px] sm:h-[520px] sm:w-[520px] rounded-full border border-dashed border-cream/10"
+        ></div>
+
+        <!-- Top Controls -->
+        <div class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+            EXECUTION LOOP
+          </span>
+          <div class="flex items-center gap-2" id="story-step-pills">
+            <button type="button" data-story-jump="0" class="story-pill rounded-full bg-fire px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-cream transition">01 THINK</button>
+            <button type="button" data-story-jump="1" class="story-pill rounded-full border border-cream/15 bg-ink-2 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition hover:text-cream">02 BUILD</button>
+            <button type="button" data-story-jump="2" class="story-pill rounded-full border border-cream/15 bg-ink-2 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition hover:text-cream">03 SHIP</button>
+          </div>
+        </div>
+
+        <!-- Center Giant Step Word + Floating Parallax Cards -->
+        <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center justify-center">
+          <div
+            id="story-floating-cards"
+            class="pointer-events-none absolute inset-0 grid grid-cols-2 place-items-center gap-4 sm:gap-12"
+          >
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <div class="relative z-20 flex flex-col items-center px-4 text-center">
+            <span
+              id="story-step-label"
+              class="font-mono text-[11px] uppercase tracking-[0.22em] text-cream/90"
+            >
+              01 / START WITH THE PROBLEM
+            </span>
+            <h2
+              id="story-step-word"
+              class="my-2 font-display text-[21vw] sm:text-[15vw] lg:text-[12rem] leading-[0.88] uppercase tracking-tight bg-gradient-to-b from-fire via-[#b81620] to-[#4a080c] bg-clip-text text-transparent select-none transition-all duration-300"
+            >
+              THINK.
+            </h2>
+            <p
+              id="story-step-line"
+              class="max-w-lg rounded-full border border-cream/10 bg-ink/80 px-4 py-2 text-xs sm:text-base text-cream/90 backdrop-blur-sm"
+            >
+              Non-X-ray osteoarthritis screening, smooth commerce flows, and autonomous creator tools.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Progress Rail -->
+        <div class="relative z-20 mx-auto w-full max-w-6xl">
+          <div class="mb-2 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em]">
+            <button type="button" data-story-jump="0" class="story-rail-label text-cream transition-colors">01 THINK</button>
+            <button type="button" data-story-jump="1" class="story-rail-label text-muted transition-colors">02 BUILD</button>
+            <button type="button" data-story-jump="2" class="story-rail-label text-muted transition-colors">03 SHIP</button>
+          </div>
+          <div class="h-1 w-full overflow-hidden rounded-full bg-cream/10">
+            <div id="story-progress-bar" class="h-full w-[15%] bg-fire transition-all duration-150"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 10. ACHIEVEMENTS & CREDENTIALS (#achievements)                      -->
+    <!-- =================================================================== -->
+    <section id="achievements" class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">03 / ACHIEVEMENTS</span>
+          </span>
+          <span class="text-muted">CERTIFICATIONS &amp; MILESTONES</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <h2 class="font-display text-5xl sm:text-7xl uppercase leading-[0.92] text-cream">
+            TRACK
+            <br />
+            RECORD.
+          </h2>
+          <p class="mt-4 max-w-md text-sm sm:text-base text-muted">
+            Global SAP ABAP certification, AICTE Java Full Stack Grade O distinction, competitive coding, and verified enterprise credentials.
+          </p>
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          OPEN A CARD FOR CERTIFICATES &amp; DETAILS
+        </span>
+      </div>
+
+      <!-- Bento Grid -->
+      <div id="achievements-grid" class="grid grid-cols-1 gap-6 md:grid-cols-12">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 11. SELECTED PROJECTS (#projects)                                   -->
+    <!-- =================================================================== -->
+    <section id="projects" class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">04 / SELECTED WORK</span>
+          </span>
+          <span class="text-muted">SCROLL THROUGH • OPEN A CASE STUDY</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <h2 class="font-display text-5xl sm:text-7xl uppercase leading-[0.92] text-cream">
+            SELECTED
+            <br />
+            WORK.
+          </h2>
+          <p class="mt-4 max-w-lg text-sm sm:text-base text-muted">
+            AI healthcare screening systems, autonomous creator ecosystems, full-stack commerce apps, and predictive ML pipelines.
+          </p>
+        </div>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-fire">
+          5 PROJECTS • FULL STACK &amp; AI
+        </span>
+      </div>
+
+      <!-- Stacking Sticky Project Cards -->
+      <div id="projects-stack" class="space-y-8 lg:space-y-12">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 12. HOW I WORK (Education, Skill Cloud, 5-Step Process, Quote)      -->
+    <!-- =================================================================== -->
+    <section id="how-i-work" class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">05 / HOW I WORK</span>
+          </span>
+          <span class="text-muted">EDUCATION • PROCESS • PHILOSOPHY</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <!-- Part A: Education Timeline + Skill Cloud -->
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h3 class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">EDUCATION</h3>
+          <div id="education-timeline" class="relative space-y-8 border-l border-fire/40 pl-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <h3 class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">SKILL CLOUD</h3>
+          <div id="skill-cloud" class="flex flex-wrap gap-2.5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: 5-Step Work Process -->
+      <div class="mt-20">
+        <h3 class="mb-8 font-mono text-xs uppercase tracking-[0.2em] text-muted">WORK PROCESS</h3>
+        <div class="relative">
+          <!-- Animated connecting line (desktop) -->
+          <div
+            aria-hidden="true"
+            class="hidden lg:block absolute top-6 left-0 right-0 h-px bg-cream/10 overflow-hidden"
+          >
+            <div id="process-line-fill" class="h-full w-0 bg-fire transition-all duration-1000 ease-out"></div>
+          </div>
+          <div id="process-steps-grid" class="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Part C: Personal Quote -->
+      <blockquote class="my-20 rounded-3xl border border-cream/10 bg-ink-2 p-8 sm:p-12">
+        <span class="block font-serif text-6xl leading-none text-fire">“</span>
+        <p class="mt-2 font-serif italic text-2xl sm:text-4xl leading-snug text-cream">
+          Good software isn’t just syntactically clean—it’s dependable, intuitive, and engineered to solve real human problems.
+        </p>
+        <footer class="mt-6 font-script text-3xl text-fire">— Madhav</footer>
+      </blockquote>
+
+      <!-- Part D: CTA Block -->
+      <div class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-fire/30 bg-gradient-to-r from-ink-2 via-[#190a0b] to-ink-2 p-8 sm:p-12 md:flex-row md:items-center">
+        <h3 class="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-cream">
+          LET'S CREATE
+          <br />
+          SOMETHING GREAT TOGETHER.
+        </h3>
+        <a href="#contact" class="btn-primary shrink-0">
+          <span>Start a conversation</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 13. SKILLS ACCORDION + CROSSING RIBBONS (#skills)                   -->
+    <!-- =================================================================== -->
+    <section id="skills" class="overflow-hidden py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-8">
+        <div class="mb-8 md:mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+              <span class="text-cream">06 / SKILLS</span>
+            </span>
+            <span class="text-muted">JAVA • AI/ML • WEB • CLOUD</span>
+          </div>
+          <div class="h-px w-full bg-cream/10"></div>
+        </div>
+
+        <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 class="font-display text-5xl sm:text-7xl uppercase leading-[0.92]">
+            <span class="block text-cream">WHAT I</span>
+            <span class="block bg-gradient-to-r from-fire to-[#7a0e14] bg-clip-text text-transparent">
+              CAN DO.
+            </span>
+          </h2>
+          <p class="max-w-sm text-sm sm:text-base text-muted">
+            Six core areas, one unified toolkit. Open a row to inspect the languages, frameworks, and tools inside.
+          </p>
+        </div>
+
+        <!-- Accordion Container -->
+        <div id="skills-accordion" class="divide-y divide-cream/10 border-y border-cream/10">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Two Crossed X-Shaped Marquee Ribbons -->
+      <div class="marquee-wrapper relative mt-20 h-36 sm:h-44 select-none">
+        <!-- Ribbon 1: Fire Red, -3deg -->
+        <div class="absolute top-1/2 left-[-5%] w-[110%] -translate-y-1/2 -rotate-3 bg-fire py-3 shadow-xl">
+          <div id="crossed-ribbon-1" class="marquee-track flex w-max items-center gap-6"></div>
+        </div>
+
+        <!-- Ribbon 2: Ink-2 with Outlined Cream Text, +2deg -->
+        <div class="absolute top-1/2 left-[-5%] w-[110%] -translate-y-1/2 rotate-2 border-y border-cream/20 bg-ink-2/95 py-3 shadow-2xl">
+          <div id="crossed-ribbon-2" class="marquee-track-reverse flex w-max items-center gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 14. CREATOR / BRAND SPOTLIGHT (#madx)                               -->
+    <!-- =================================================================== -->
+    <section id="madx" class="mx-auto max-w-6xl px-4 py-20 sm:px-8 md:py-28">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">07 / MADX TECHNOLOGIES</span>
+          </span>
+          <span class="text-muted">@madhavnooka</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <!-- Left Column -->
+        <div class="lg:col-span-6">
+          <h2 class="font-display text-5xl sm:text-6xl uppercase leading-[0.95] text-cream">
+            Building autonomous tools.
+          </h2>
+          <p class="mt-1 font-serif italic text-4xl sm:text-5xl text-fire">
+            With MADX AI 2.0.
+          </p>
+          <p class="mt-6 text-base leading-relaxed text-muted">
+            As the founder of <strong class="text-cream font-medium">MADX Technologies</strong>, I’m architecting <strong class="text-cream font-medium">MADX AI 2.0</strong> — an autonomous AI agent creator ecosystem bringing coding assistance, workflow automation, and creative intelligence into one cohesive platform.
+          </p>
+          <div class="mt-8">
+            <a
+              href="https://github.com/nookasaimadhav"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <span>Explore MADX on GitHub</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column Glowing Ecosystem Card -->
+        <div class="relative lg:col-span-6">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-4 rounded-3xl bg-fire/20 blur-3xl"
+          ></div>
+          <div class="relative rounded-3xl border border-cream/15 bg-ink-2 p-6 sm:p-8 shadow-2xl">
+            <div class="border-b border-cream/10 pb-6">
+              <div class="font-display text-5xl sm:text-6xl text-fire">5 AGENTS</div>
+              <p class="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-muted">
+                MADX AI 2.0 CREATOR ECOSYSTEM
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <p class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-cream">
+                ECOSYSTEM MODULES
+              </p>
+              <div id="madx-modules-list" class="divide-y divide-cream/10">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 15. JOURNEY LIGHT "PAPER" PANEL (#journey)                          -->
+    <!-- =================================================================== -->
+    <section id="journey" class="px-3 py-8 sm:px-6 md:py-12">
+      <!-- Outer tall container on desktop for scroll-linked horizontal movement -->
+      <div
+        id="journey-scroll-outer"
+        class="mx-auto max-w-[1340px] rounded-[2rem] bg-paper text-ink lg:h-[260vh]"
+      >
+        <div
+          id="journey-sticky-inner"
+          class="flex flex-col justify-center px-5 py-16 sm:px-10 lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden"
+        >
+          <div class="mx-auto w-full max-w-6xl">
+            <div class="mb-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+                  <span class="text-ink">08 / JOURNEY</span>
+                </span>
+                <span class="text-ink/65">EDUCATION • INTERNSHIPS • CERTIFICATIONS</span>
+              </div>
+              <div class="h-px w-full bg-ink/15"></div>
+            </div>
+
+            <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h2 class="font-display text-5xl sm:text-7xl uppercase leading-[0.92] text-ink">
+                EDUCATION &amp;
+                <br />
+                EXPERIENCE.
+              </h2>
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink/70">
+                SCROLL OR SWIPE THROUGH MILESTONES →
+              </span>
+            </div>
+
+            <!-- Horizontal Track (Scroll-translated on desktop, snap-x swipe on mobile) -->
+            <div
+              id="journey-cards-track"
+              class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 lg:overflow-visible lg:will-change-transform"
+            >
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 16. CONTACT & FOOTER (#contact)                                     -->
+    <!-- =================================================================== -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 pt-20 pb-16 sm:px-8 md:pt-28">
+      <div class="mb-8 md:mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[11px] uppercase tracking-[0.2em]">
+          <span class="inline-flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="text-cream">09 / CONTACT</span>
+          </span>
+          <span class="text-muted">LET'S MAKE IT HAPPEN</span>
+        </div>
+        <div class="h-px w-full bg-cream/10"></div>
+      </div>
+
+      <!-- Pulsing Availability Pill -->
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-cream/12 bg-ink-2 px-4 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-cream">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>2027 FRESHER ROLES • JAVA FULL STACK • AI COLLABORATIONS</span>
+      </div>
+
+      <!-- Heading -->
+      <div class="mt-6">
+        <h2 class="font-display text-6xl sm:text-8xl uppercase leading-[0.88] text-cream">
+          LET'S BUILD
+        </h2>
+        <p class="font-serif italic text-5xl sm:text-7xl leading-none text-fire">
+          something.
+        </p>
+      </div>
+
+      <!-- Two Columns -->
+      <div class="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <!-- Left Contact Details -->
+        <div class="space-y-8 lg:col-span-5">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">EMAIL</p>
+            <div class="mt-2 flex flex-wrap items-center gap-3">
+              <a
+                id="contact-email-link"
+                href="mailto:saimadhav.nooka@gmail.com"
+                class="text-base sm:text-lg font-medium text-cream transition-colors hover:text-fire"
+              >
+                saimadhav.nooka@gmail.com
+              </a>
+              <button
+                type="button"
+                id="copy-email-btn"
+                class="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-ink-2 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-cream transition hover:border-fire hover:text-fire"
+              >
+                <span id="copy-email-text">COPY</span>
+              </button>
+            </div>
+            <p class="mt-1 font-mono text-[10px] text-muted/70">
+              <!-- TODO: Replace placeholder email in PORTFOLIO_DATA if needed -->
+              Direct inbox • Instant copy enabled
+            </p>
+          </div>
+
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">LOCATION</p>
+            <p class="mt-2 text-base font-medium text-cream">Hyderabad, Telangana, India</p>
+          </div>
+
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">CONNECT</p>
+            <div id="contact-socials" class="mt-3 flex items-center gap-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Mailto Form -->
+        <form
+          id="contact-form"
+          novalidate
+          class="space-y-6 rounded-3xl border border-cream/10 bg-ink-2 p-6 sm:p-8 lg:col-span-7"
+        >
+          <div>
+            <label
+              for="sender-name"
+              class="block font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
+            >
+              YOUR NAME
+            </label>
+            <input
+              id="sender-name"
+              type="text"
+              required
+              placeholder="Recruiter, Founder, or Teammate"
+              class="mt-2 w-full border-b border-cream/20 bg-transparent py-3 text-base text-cream placeholder-muted/50 focus:border-fire focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              for="sender-message"
+              class="block font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
+            >
+              MESSAGE
+            </label>
+            <textarea
+              id="sender-message"
+              rows="4"
+              required
+              placeholder="Hi Madhav, let's connect regarding a Software Engineer / Java Full Stack opportunity..."
+              class="mt-2 w-full resize-none border-b border-cream/20 bg-transparent py-3 text-base text-cream placeholder-muted/50 focus:border-fire focus:outline-none"
+            ></textarea>
+          </div>
+
+          <p id="contact-form-status" class="hidden font-mono text-xs text-fire"></p>
+
+          <div class="flex flex-col justify-between gap-4 pt-2 sm:flex-row sm:items-center">
+            <p class="text-xs text-muted">
+              Opens your email app with the message ready to send.
+            </p>
+            <button type="submit" class="btn-primary shrink-0">
+              <span>Send message</span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="overflow-hidden border-t border-cream/10 bg-ink pt-10">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pb-6 sm:px-8 font-mono text-xs text-muted">
+      <span>2026 © Nooka Sai Madhav • Built with HTML, CSS &amp; JS</span>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-cream transition-colors hover:text-fire"
+      >
+        <span>BACK TO TOP ↑</span>
+      </a>
+    </div>
+
+    <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden text-center">
+      <p class="translate-y-[22%] font-display text-[13.5vw] leading-[0.82] uppercase tracking-tight text-cream/10">
+        SAIMADHAV NOOKA
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ACHIEVEMENT GALLERY MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="achievement-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ach-modal-title"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-xl"
+  >
+    <div
+      id="ach-modal-card"
+      class="relative w-full max-w-2xl rounded-3xl border border-cream/15 bg-ink-2 p-6 sm:p-8 shadow-2xl"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span
+              id="ach-modal-badge"
+              class="rounded-full bg-fire px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream"
+            ></span>
+            <span id="ach-modal-meta" class="font-mono text-xs text-muted"></span>
+          </div>
+          <h3 id="ach-modal-title" class="mt-3 font-display text-3xl sm:text-4xl uppercase text-cream"></h3>
+        </div>
+        <button
+          type="button"
+          id="ach-modal-close"
+          aria-label="Close modal"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cream/15 text-cream hover:border-fire hover:text-fire"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Credential Visual Stage -->
+      <div class="relative mt-6 rounded-2xl border border-cream/10 bg-ink p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-2">
+          <span id="ach-slide-counter" class="font-mono text-xs uppercase tracking-[0.18em] text-fire">
+            SLIDE 1 / 1
+          </span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="ach-prev-btn"
+              aria-label="Previous slide"
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-cream/15 text-cream hover:border-fire"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              id="ach-next-btn"
+              aria-label="Next slide"
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-cream/15 text-cream hover:border-fire"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <h4 id="ach-slide-title" class="mt-4 font-display text-2xl uppercase text-cream"></h4>
+        <p id="ach-slide-subtitle" class="mt-1 font-serif italic text-xl text-fire"></p>
+        <ul id="ach-slide-highlights" class="mt-5 space-y-2.5 text-sm text-cream/90"></ul>
+      </div>
+
+      <p id="ach-slide-caption" class="mt-4 text-center font-serif italic text-lg text-muted"></p>
+
+      <!-- Thumbnail Dots -->
+      <div id="ach-modal-dots" class="mt-4 flex items-center justify-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PROJECT CASE-STUDY MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="proj-modal-title"
+    class="fixed inset-0 z-[70] hidden items-center justify-center overflow-y-auto bg-ink/92 p-4 backdrop-blur-xl"
+  >
+    <div
+      id="proj-modal-card"
+      class="relative my-auto max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-cream/15 bg-ink-2 p-6 sm:p-10 shadow-2xl"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="proj-modal-category" class="font-mono text-[11px] uppercase tracking-[0.2em] text-fire"></p>
+          <h3 id="proj-modal-title" class="mt-2 font-display text-4xl sm:text-6xl uppercase leading-none text-cream"></h3>
+          <p id="proj-modal-subtitle" class="mt-2 font-serif italic text-xl sm:text-2xl text-fire"></p>
+        </div>
+        <button
+          type="button"
+          id="proj-modal-close"
+          aria-label="Close case study"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cream/15 text-cream hover:border-fire hover:text-fire"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-cream/10 bg-ink p-5">
+          <h4 class="font-mono text-xs uppercase tracking-[0.18em] text-fire">01 / THE PROBLEM</h4>
+          <p id="proj-modal-problem" class="mt-3 text-sm leading-relaxed text-cream/90"></p>
+        </div>
+        <div class="rounded-2xl border border-cream/10 bg-ink p-5">
+          <h4 class="font-mono text-xs uppercase tracking-[0.18em] text-fire">02 / WHAT I BUILT</h4>
+          <p id="proj-modal-built" class="mt-3 text-sm leading-relaxed text-cream/90"></p>
+        </div>
+        <div class="rounded-2xl border border-cream/10 bg-ink p-5">
+          <h4 class="font-mono text-xs uppercase tracking-[0.18em] text-fire">03 / MY ROLE</h4>
+          <p id="proj-modal-role" class="mt-3 text-sm leading-relaxed text-cream/90"></p>
+        </div>
+        <div class="rounded-2xl border border-cream/10 bg-ink p-5">
+          <h4 class="font-mono text-xs uppercase tracking-[0.18em] text-fire">04 / RESULTS &amp; NOTES</h4>
+          <p id="proj-modal-results" class="mt-3 text-sm leading-relaxed text-cream/90"></p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">TECH STACK</p>
+        <div id="proj-modal-tech" class="mt-2.5 flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-cream/10 pt-6">
+        <a
+          id="proj-modal-github"
+          href="https://github.com/nookasaimadhav"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-ghost"
+        >
+          <span>GitHub Repository</span>
+        </a>
+        <button type="button" id="proj-modal-next" class="btn-primary">
+          <span>Next project →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 17. OFFLINE "ASK SM.AI" FLOATING CHAT WIDGET                          -->
+  <!-- ===================================================================== -->
+  <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50">
+    <!-- Chat Panel -->
+    <div
+      id="smai-panel"
+      role="dialog"
+      aria-label="Ask SM.AI Portfolio Guide"
+      class="mb-3 hidden h-[430px] w-[320px] sm:w-[370px] flex-col overflow-hidden rounded-3xl border border-cream/15 bg-ink-2 shadow-[0_20px_60px_rgba(0,0,0,0.85)]"
+    >
+      <div class="flex items-center justify-between border-b border-cream/10 bg-ink px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-fire font-mono text-[10px] font-bold text-cream">
+            AI
+          </span>
+          <div>
+            <p class="font-mono text-xs font-semibold text-cream">Ask SM.AI</p>
+            <p class="font-mono text-[9px] uppercase tracking-wider text-muted">
+              Offline Portfolio Guide
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="smai-close"
+          aria-label="Close chat"
+          class="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-ink-2 hover:text-cream"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="smai-messages" class="flex-1 space-y-3 overflow-y-auto p-4 text-xs sm:text-sm"></div>
+
+      <!-- Quick-Reply Chips -->
+      <div id="smai-chips" class="flex gap-1.5 overflow-x-auto border-t border-cream/10 px-3 py-2">
+        <button type="button" data-smai-q="Projects" class="smai-chip shrink-0 rounded-full border border-cream/15 bg-ink px-2.5 py-1 font-mono text-[10px] text-muted transition hover:border-fire hover:text-cream">Projects</button>
+        <button type="button" data-smai-q="Skills" class="smai-chip shrink-0 rounded-full border border-cream/15 bg-ink px-2.5 py-1 font-mono text-[10px] text-muted transition hover:border-fire hover:text-cream">Skills</button>
+        <button type="button" data-smai-q="Certifications" class="smai-chip shrink-0 rounded-full border border-cream/15 bg-ink px-2.5 py-1 font-mono text-[10px] text-muted transition hover:border-fire hover:text-cream">Certifications</button>
+        <button type="button" data-smai-q="Education" class="smai-chip shrink-0 rounded-full border border-cream/15 bg-ink px-2.5 py-1 font-mono text-[10px] text-muted transition hover:border-fire hover:text-cream">Education</button>
+        <button type="button" data-smai-q="Contact" class="smai-chip shrink-0 rounded-full border border-cream/15 bg-ink px-2.5 py-1 font-mono text-[10px] text-muted transition hover:border-fire hover:text-cream">Contact</button>
+      </div>
+
+      <!-- Input Form -->
+      <form id="smai-form" class="flex items-center gap-2 border-t border-cream/10 bg-ink p-2.5">
+        <input
+          id="smai-input"
+          type="text"
+          placeholder="Ask about projects, skills, SAP..."
+          class="flex-1 bg-transparent px-2 text-xs text-cream placeholder-muted focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Send message"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-fire text-cream transition hover:opacity-90"
+        >
+          →
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Pill -->
+    <button
+      type="button"
+      id="smai-toggle"
+      class="ml-auto flex translate-y-4 items-center gap-2.5 rounded-full border border-cream/15 bg-ink-2/95 px-4 py-2.5 text-xs font-medium text-cream opacity-0 pointer-events-none shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-md transition-all duration-300 hover:border-fire"
+    >
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-fire font-mono text-[10px] font-bold text-cream">
+        AI
+      </span>
+      <span class="font-mono text-[11px] uppercase tracking-wider">Ask SM.AI</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 2. CENTRALIZED PORTFOLIO_DATA OBJECT
+     * Edit all profile text, links, stats, projects, and credentials in one place.
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        firstName: "SAIMADHAV",
+        lastName: "NOOKA",
+        fullName: "Nooka Sai Madhav",
+        initials: "SM.",
+        heroBgWord: "DEVELOPER",
+        role: "SOFTWARE ENGINEER & JAVA FULL STACK DEVELOPER",
+        city: "HYDERABAD, INDIA",
+        timezone: "Asia/Kolkata",
+        tagline:
+          "B.Tech IT undergraduate at MLRITM (2024–2027) building scalable Java & Python backends, responsive web applications, and practical AI screening systems.",
+        // TODO: Replace with your preferred primary email address if different
+        email: "saimadhav.nooka@gmail.com",
+        socials: {
+          linkedin: "https://linkedin.com/in/saimadhav-nooka-6689a8304",
+          github: "https://github.com/nookasaimadhav",
+        },
+      },
+
+      heroStats: [
+        { value: "GRADE O", label: "EduSkills\nJava Full Stack" },
+        { value: "0 BACKLOGS", label: "B.Tech IT\nMLRITM" },
+        { value: "2027", label: "Fresher Batch\nHyderabad" },
+      ],
+
+      marqueeItems: [
+        "JAVA FULL STACK DEVELOPER",
+        "MADX TECHNOLOGIES FOUNDER",
+        "SAP ABAP CERTIFIED",
+        "OA-SENSE AI",
+        "HYDERABAD 2027 FRESHER",
+      ],
+
+      about: {
+        revealSentence:
+          "I architect *reliable* Java full-stack applications and *intelligent* AI screening systems that turn complex problems into *clean* real-world software.",
+        bio: "I'm Nooka Sai Madhav (Saimadhav Nooka), a B.Tech Information Technology undergraduate at Marri Laxman Reddy Institute of Technology and Management (MLRITM), Hyderabad, graduating in 2027 with zero active backlogs. Backed by a Diploma in Electronics & Communication Engineering and industry-aligned training in Java Full Stack, SAP ABAP, and Machine Learning, I enjoy shipping end-to-end systems—from computer-vision risk screening prototypes like OA-Sense AI to full-stack storefronts and the MADX Technologies ecosystem.",
+        infoGrid: [
+          { label: "BASED IN", value: "Hyderabad, India" },
+          { label: "STUDYING", value: "B.Tech IT (MLRITM)" },
+          { label: "LANGUAGES", value: "English, Telugu, Hindi" },
+          { label: "STATUS", value: "2027 Batch • 0 Backlogs" },
+        ],
+      },
+
+      numbers: [
+        {
+          index: "01",
+          numericTarget: null,
+          suffix: "",
+          displayText: "GRADE O",
+          description: "EduSkills AICTE Java Full Stack distinction",
+        },
+        {
+          index: "02",
+          numericTarget: 4,
+          suffix: "+",
+          displayText: "4+",
+          description: "Full-Stack & AI projects engineered",
+        },
+        {
+          index: "03",
+          numericTarget: 7,
+          suffix: "+",
+          displayText: "7+",
+          description: "Verified technical & industry certifications",
+        },
+        {
+          index: "04",
+          numericTarget: 0,
+          suffix: "",
+          displayText: "0",
+          description: "Active academic backlogs in B.Tech IT",
+        },
+        {
+          index: "05",
+          numericTarget: 2027,
+          suffix: "",
+          displayText: "2027",
+          description: "Target graduation year for SDE roles",
+        },
+      ],
+
+      storySteps: [
+        {
+          word: "THINK.",
+          label: "01 / START WITH THE PROBLEM",
+          line: "Non-X-ray osteoarthritis screening, smooth commerce flows, and autonomous creator tools.",
+          cards: [
+            { tag: "PROBLEM SCOPE", title: "Early OA Mobility Screening", meta: "Non-X-Ray + MediaPipe Pose" },
+            { tag: "USER ACCESS", title: "Zero-Friction QR Records", meta: "Instant Mobile Handoff" },
+            { tag: "COMMERCE GAP", title: "1-Tap WhatsApp Ordering", meta: "HardwareHub Storefront" },
+            { tag: "PLATFORM VISION", title: "MADX AI 2.0 Agent Suite", meta: "5 Unified Workspaces" },
+          ],
+        },
+        {
+          word: "BUILD.",
+          label: "02 / MODEL, API, INTERFACE",
+          line: "Wire the Java & Python backend, train the ML pipeline, and craft responsive interfaces.",
+          cards: [
+            { tag: "ML PIPELINE", title: "Quality Gate + LogisticRegression", meta: "SimpleImputer + StandardScaler" },
+            { tag: "JAVA STACK", title: "Spring Boot, JDBC & REST APIs", meta: "Clean Layered Architecture" },
+            { tag: "FRONTEND UI", title: "Responsive HTML, React & Tailwind", meta: "Accessible Dark Design" },
+            { tag: "ENTERPRISE ERP", title: "SAP ABAP Reports & DDIC", meta: "18-Day eMAX Internship" },
+          ],
+        },
+        {
+          word: "SHIP.",
+          label: "03 / TEST, CERTIFY, DEPLOY",
+          line: "Validate edge cases, benchmark honestly, and ship production-ready repositories.",
+          cards: [
+            { tag: "EVALUATION", title: "Synthetic Benchmark Transparency", meta: "Trajectory Risk Tracking" },
+            { tag: "CERTIFIED", title: "SAP ABAP Global Certification", meta: "Enterprise ERP Ready" },
+            { tag: "DISTINCTION", title: "Grade O — Java Full Stack", meta: "EduSkills AICTE Program" },
+            { tag: "OPEN SOURCE", title: "GitHub Repositories & Docs", meta: "Ready for 2027 SDE Roles" },
+          ],
+        },
+      ],
+
+      achievements: [
+        {
+          id: "sap-abap",
+          featured: true,
+          badge: "GLOBAL CERTIFIED",
+          date: "2025",
+          title: "SAP ABAP Global Certification & 18-Day eMAX Internship",
+          venue: "SAP Global & eMAX Technologies",
+          shortLine:
+            "Earned SAP ABAP Global Certification alongside an intensive 18-day eMAX SAP Internship covering enterprise ABAP development and DDIC.",
+          slides: [
+            {
+              title: "SAP ABAP Global Certification",
+              subtitle: "Enterprise Application Programming & ERP Architecture",
+              caption:
+                "Validated core ABAP programming, Data Dictionary (DDIC), internal tables, modularization, and ALV reporting.",
+              highlights: [
+                "SAP ABAP Workbench & Data Dictionary (DDIC) objects",
+                "Classical & ALV report generation and debugging",
+                "Enterprise ERP business logic & database operations",
+              ],
+            },
+            {
+              title: "18-Day eMAX SAP Internship",
+              subtitle: "Applied Enterprise ERP Implementation",
+              caption:
+                "Completed hands-on SAP ABAP coding exercises, requirement mapping, and structured testing workflows.",
+              highlights: [
+                "18 days of focused SAP ABAP development & lab assignments",
+                "Translated functional specs into modular ABAP programs",
+                "Transport management & enterprise coding standards",
+              ],
+            },
+          ],
+        },
+        {
+          id: "eduskills-java",
+          featured: false,
+          badge: "GRADE O",
+          date: "2025",
+          title: "EduSkills AICTE Java Full Stack",
+          venue: "EduSkills Foundation • AICTE Virtual Internship",
+          shortLine:
+            "Awarded top Grade O distinction in end-to-end Java Full Stack development across Core Java, SQL, REST APIs, and responsive web UI.",
+          slides: [
+            {
+              title: "Grade O — Java Full Stack Developer Track",
+              subtitle: "Top Tier Distinction in AICTE-Aligned Program",
+              caption:
+                "Demonstrated strong object-oriented Java design, relational database integration, and full-stack web delivery.",
+              highlights: [
+                "Core Java OOP, Collections, Exception Handling & JDBC",
+                "SQL database schema design & CRUD API architecture",
+                "Responsive HTML5, CSS3 & JavaScript frontend integration",
+              ],
+            },
+          ],
+        },
+        {
+          id: "tcs-codevita",
+          featured: false,
+          badge: "COMPETITIVE CODING",
+          date: "2025",
+          title: "TCS CodeVita & Competitive Coding",
+          venue: "Tata Consultancy Services • Global Coding Contest",
+          shortLine:
+            "Participated in TCS CodeVita algorithmic problem-solving rounds, sharpening data structures, time-complexity optimization, and edge-case analysis.",
+          slides: [
+            {
+              title: "TCS CodeVita Algorithmic Problem Solving",
+              subtitle: "Data Structures, Logic & Time-Complexity Optimization",
+              caption:
+                "Solved multi-constraint algorithmic challenges under timed competitive conditions using Java and Python.",
+              highlights: [
+                "Arrays, Strings, Hashing, Sorting & Greedy algorithms",
+                "Strict input constraint analysis & edge-case handling",
+                "Clean, fast-executing Java & Python solutions",
+              ],
+            },
+          ],
+        },
+        {
+          id: "servicenow-nptel",
+          featured: false,
+          badge: "VERIFIED CREDENTIALS",
+          date: "2024 – 2025",
+          title: "ServiceNow, NPTEL, EF SET & Internshala Credentials",
+          venue: "ServiceNow • IIT/NPTEL • EF SET • Internshala",
+          shortLine:
+            "Multi-platform certifications spanning ServiceNow workflow administration, NPTEL coursework, EF SET English proficiency, and Internshala trainings.",
+          slides: [
+            {
+              title: "Enterprise Cloud & Academic Certifications",
+              subtitle: "ServiceNow, NPTEL, EF SET & Internshala",
+              caption:
+                "Broadened enterprise platform administration, computer science theory, and professional communication credentials.",
+              highlights: [
+                "ServiceNow platform configuration & workflow automation",
+                "NPTEL proctored academic certification",
+                "EF SET certified English proficiency & Internshala project trainings",
+              ],
+            },
+          ],
+        },
+      ],
+
+      projects: [
+        {
+          id: "oa-sense-ai",
+          index: "01",
+          badge: "AI / COMPUTER VISION",
+          name: "OA-SENSE AI",
+          subtitle:
+            "Early Screening of Osteoarthritis Risk Markers via Non-X-Ray Kinematic Analysis",
+          description:
+            "Multimodal early screening web prototype pairing MediaPipe Pose tracking, an automated Quality Gate, SimpleImputer + StandardScaler + LogisticRegression risk scoring, QR records, and longitudinal trajectory tracking.",
+          tech: [
+            "Python",
+            "MediaPipe Pose",
+            "Scikit-Learn",
+            "LogisticRegression",
+            "React / TypeScript",
+            "QR Records",
+          ],
+          github: "https://github.com/nookasaimadhav",
+          windowTitle: "oa-sense-ai.app / screening",
+          metrics: [
+            { k: "Pose Engine", v: "MediaPipe 33-pt" },
+            { k: "ML Pipeline", v: "Imputer+Scaler+LR" },
+            { k: "Tracking", v: "QR + Trajectory" },
+          ],
+          caseStudy: {
+            category: "01 / AI HEALTHCARE SCREENING",
+            problem:
+              "Early osteoarthritis risk markers frequently progress before radiographic X-ray screening is accessible, creating a need for fast, non-invasive preliminary movement screening.",
+            built:
+              "Engineered a non-X-ray multimodal screening system using MediaPipe Pose to extract joint kinematics, a frame Quality Gate to reject poorly lit or occluded captures, a Scikit-Learn pipeline (SimpleImputer + StandardScaler + LogisticRegression) for risk estimation, QR-code patient session records, and longitudinal trajectory tracking.",
+            role: "End-to-End AI & Full-Stack Builder — Designed the pose landmark extraction, Quality Gate validation rules, Scikit-Learn preprocessing/classification pipeline, and web UI.",
+            results:
+              "Delivered an interactive early-screening prototype with instant QR record retrieval. Disclaimer: Trained and evaluated on a non-X-ray synthetic dataset for research/assistive screening demonstration and is not clinically validated for medical diagnosis.",
+          },
+        },
+        {
+          id: "madx-ai",
+          index: "02",
+          badge: "FOUNDER • AI ECOSYSTEM",
+          name: "MADX AI 2.0",
+          subtitle: "Autonomous AI Agent Creator Ecosystem by MADX Technologies",
+          description:
+            "Flagship creator platform unifying five specialized AI agents—MADX AI, MADX Code, MADX Assistant, MADX Automation, and MADX Studio—into a single modular developer workspace.",
+          tech: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Python",
+            "Node.js",
+            "Agent Workflows",
+          ],
+          github: "https://github.com/nookasaimadhav",
+          windowTitle: "madx.tech / ecosystem-2.0",
+          metrics: [
+            { k: "Agents", v: "5 Specialized" },
+            { k: "Brand", v: "MADX Technologies" },
+            { k: "Focus", v: "Code + Automation" },
+          ],
+          caseStudy: {
+            category: "02 / AUTONOMOUS AI PLATFORM",
+            problem:
+              "Developers and creators switch across disconnected apps for coding assistance, task automation, study workflows, and content generation.",
+            built:
+              "Architected the MADX AI 2.0 ecosystem uniting MADX AI (reasoning), MADX Code (developer copilot), MADX Assistant (productivity), MADX Automation (multi-step workflows), and MADX Studio (creative ideation) under one unified interface.",
+            role: "Founder & System Architect — Created the product architecture, dark design language, modular workspace navigation, and agent orchestration blueprint.",
+            results:
+              "Established the flagship product identity of MADX Technologies and a scalable foundation for multi-agent developer tools.",
+          },
+        },
+        {
+          id: "hardwarehub",
+          index: "03",
+          badge: "FULL STACK E-COMMERCE",
+          name: "HARDWAREHUB",
+          subtitle: "Responsive Hardware Storefront with Instant WhatsApp Ordering",
+          description:
+            "Mobile-first hardware and electronics catalog storefront with horizontal scrollable product tiles, live category filtering, cart summary, and direct WhatsApp order checkout.",
+          tech: [
+            "HTML5",
+            "CSS3",
+            "JavaScript (ES6+)",
+            "Responsive UI",
+            "WhatsApp API Links",
+          ],
+          github: "https://github.com/nookasaimadhav",
+          windowTitle: "hardwarehub.store / catalog",
+          metrics: [
+            { k: "Checkout", v: "1-Tap WhatsApp" },
+            { k: "UI Pattern", v: "Scrollable Tiles" },
+            { k: "Performance", v: "Zero-Bloat Fast" },
+          ],
+          caseStudy: {
+            category: "03 / DIGITAL COMMERCE",
+            problem:
+              "Local hardware buyers abandon slow multi-step checkout forms when they simply want to verify availability and place an order on mobile.",
+            built:
+              "Built a responsive hardware catalog storefront featuring horizontally scrollable category tiles, interactive cart state, real-time total calculation, and one-tap WhatsApp deep links pre-populated with itemized order details.",
+            role: "Frontend & Full-Stack Web Developer — Designed the storefront layout, interactive cart logic, and WhatsApp order message generator.",
+            results:
+              "Streamlined mobile ordering into a single tap while keeping catalog browsing crisp across phones, tablets, and desktops.",
+          },
+        },
+        {
+          id: "online-food-ordering",
+          index: "04",
+          badge: "JAVA FULL STACK",
+          name: "ONLINE FOOD ORDERING SYSTEM",
+          subtitle: "End-to-End Restaurant Menu, Cart & Order Management Web App",
+          description:
+            "Full-stack web application enabling customers to browse categorized menus, customize cart quantities, and place orders backed by structured Java & relational SQL persistence.",
+          tech: [
+            "Java",
+            "SQL / MySQL",
+            "JDBC / REST",
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+          ],
+          github: "https://github.com/nookasaimadhav",
+          windowTitle: "foodorder.app / menu-checkout",
+          metrics: [
+            { k: "Backend", v: "Java + SQL" },
+            { k: "Flow", v: "Menu → Cart → Order" },
+            { k: "Schema", v: "Normalized 3NF" },
+          ],
+          caseStudy: {
+            category: "04 / TRANSACTIONAL WEB APP",
+            problem:
+              "Small restaurants need reliable digital menu browsing, accurate cart calculations, and persistent order tracking without bloated third-party overhead.",
+            built:
+              "Developed a full-stack online food ordering platform with normalized SQL tables for items, users, and orders, Java backend business logic, dynamic cart updates, and order confirmation workflows.",
+            role: "Java Full Stack Developer — Engineered the relational database schema, backend CRUD endpoints, and responsive ordering interface.",
+            results:
+              "Delivered a clean, dependable transactional web application demonstrating core Java Full Stack engineering principles.",
+          },
+        },
+        {
+          id: "recipe-rating-ml",
+          index: "05",
+          badge: "MACHINE LEARNING",
+          name: "FOOD RECIPE RATING PREDICTION",
+          subtitle: "Supervised ML Pipeline Predicting Recipe Ratings from Culinary Features",
+          description:
+            "Data science and machine learning workflow analyzing recipe ingredients, prep time, nutrition metrics, and metadata to predict user satisfaction ratings.",
+          tech: [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "Scikit-Learn",
+            "Feature Engineering",
+            "Regression / Classification",
+          ],
+          github: "https://github.com/nookasaimadhav",
+          windowTitle: "recipe-ml.ipynb / pipeline",
+          metrics: [
+            { k: "Features", v: "Nutrition + Prep" },
+            { k: "Preprocessing", v: "Impute + Scale" },
+            { k: "Library", v: "Scikit-Learn" },
+          ],
+          caseStudy: {
+            category: "05 / APPLIED DATA SCIENCE",
+            problem:
+              "Large recipe catalogs lack upfront quality signals for newly published dishes before hundreds of user reviews accumulate.",
+            built:
+              "Built an end-to-end Python ML pipeline that cleans missing recipe records, engineers ingredient count, preparation duration, and nutritional ratios, and trains Scikit-Learn models to predict recipe ratings.",
+            role: "ML Developer — Performed exploratory data analysis, missing-value imputation, feature scaling, model training, and metric evaluation.",
+            results:
+              "Identified key nutritional and preparation-time drivers of high recipe ratings through reproducible Scikit-Learn pipelines.",
+          },
+        },
+      ],
+
+      education: [
+        {
+          degree: "B.Tech in Information Technology",
+          years: "2024 – 2027",
+          institution: "Marri Laxman Reddy Institute of Technology and Management (MLRITM), Hyderabad",
+          detail: "Currently pursuing B.Tech IT • 0 Active Backlogs • Java Full Stack, DBMS, OS, Data Structures & AI/ML",
+        },
+        {
+          degree: "Diploma in Electronics & Communication Engineering (ECE)",
+          years: "2021 – 2024",
+          institution: "Ratnapuri Institute of Technology",
+          detail: "Completed 3-year engineering diploma building strong analytical, digital electronics, and system fundamentals",
+        },
+        {
+          degree: "Secondary School Certificate (SSC)",
+          years: "2021",
+          institution: "St. Don Bosco High School",
+          detail: "Completed secondary schooling with strong mathematics and science foundations",
+        },
+      ],
+
+      skillCloud: [
+        "Java",
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "SAP ABAP",
+        "Spring Boot",
+        "REST APIs",
+        "React",
+        "Tailwind CSS",
+        "MediaPipe",
+        "Scikit-Learn",
+        "MySQL",
+        "Git & GitHub",
+        "ServiceNow",
+      ],
+
+      processSteps: [
+        {
+          num: "01",
+          title: "UNDERSTAND",
+          desc: "Define the real user problem, edge cases, and measurable goals before writing a line of code.",
+        },
+        {
+          num: "02",
+          title: "ARCHITECT",
+          desc: "Design clean SQL schemas, REST API contracts, and modular frontend/ML components.",
+        },
+        {
+          num: "03",
+          title: "DEVELOP",
+          desc: "Write readable, object-oriented Java, Python, and TypeScript code with clean version control.",
+        },
+        {
+          num: "04",
+          title: "TEST & OPTIMIZE",
+          desc: "Validate inputs with quality gates, benchmark complexity, and polish mobile responsiveness.",
+        },
+        {
+          num: "05",
+          title: "DEPLOY",
+          desc: "Ship live builds, document architecture clearly, and iterate from real feedback.",
+        },
+      ],
+
+      skillGroups: [
+        {
+          id: "01",
+          area: "Programming Languages",
+          description:
+            "Strong object-oriented and scripting foundations for enterprise applications, algorithmic contests, and data workflows.",
+          tools: ["Java (Core & OOP)", "Python", "TypeScript", "JavaScript (ES6+)", "SQL", "SAP ABAP", "C Basics"],
+        },
+        {
+          id: "02",
+          area: "Java & Web Full Stack",
+          description:
+            "End-to-end web engineering combining structured Java backends, RESTful services, and responsive modern interfaces.",
+          tools: ["Java Full Stack", "Spring Boot", "JDBC & Servlets", "REST APIs", "React", "HTML5 & CSS3", "Tailwind CSS"],
+        },
+        {
+          id: "03",
+          area: "AI / ML & Generative AI",
+          description:
+            "Applied computer vision pose pipelines, classical Scikit-Learn preprocessing/classifiers, and autonomous AI agent design.",
+          tools: ["MediaPipe Pose", "Scikit-Learn", "LogisticRegression", "Pandas & NumPy", "Feature Engineering", "AI Agent Workflows"],
+        },
+        {
+          id: "04",
+          area: "Databases & Cloud",
+          description:
+            "Relational database design, SQL querying, and enterprise cloud/ERP platform fundamentals.",
+          tools: ["MySQL", "PostgreSQL", "SQLite", "SAP Data Dictionary (DDIC)", "ServiceNow Cloud", "Vercel & GitHub Pages"],
+        },
+        {
+          id: "05",
+          area: "Developer Tools",
+          description:
+            "Daily workflow tools for collaborative version control, debugging, API testing, and enterprise ERP development.",
+          tools: ["Git & GitHub", "VS Code", "IntelliJ IDEA / Eclipse", "SAP GUI / ABAP Workbench", "Postman", "Jupyter Notebook"],
+        },
+        {
+          id: "06",
+          area: "CS Core & Problem Solving",
+          description:
+            "Academic computer science fundamentals sharpened through coursework and TCS CodeVita competitive coding.",
+          tools: ["Data Structures & Algorithms", "Object-Oriented Programming", "DBMS & SQL Normalization", "Operating Systems", "Computer Networks", "Time/Space Complexity"],
+        },
+      ],
+
+      crossedSkills: [
+        "JAVA FULL STACK",
+        "PYTHON",
+        "SAP ABAP",
+        "REACT & TYPESCRIPT",
+        "SPRING BOOT",
+        "SCIKIT-LEARN",
+        "MEDIAPIPE POSE",
+        "SQL & MYSQL",
+        "MADX AI 2.0",
+        "GIT & GITHUB",
+      ],
+
+      madxModules: [
+        { num: "01", name: "MADX AI", desc: "Core multimodal reasoning & knowledge synthesis agent" },
+        { num: "02", name: "MADX Code", desc: "Developer copilot for architecture, debugging & code generation" },
+        { num: "03", name: "MADX Assistant", desc: "Context-aware personal productivity & study companion" },
+        { num: "04", name: "MADX Automation", desc: "Multi-step trigger & workflow automation engine" },
+        { num: "05", name: "MADX Studio", desc: "Creative ideation, UI prototyping & content studio" },
+      ],
+
+      journey: [
+        {
+          index: "01",
+          category: "EDUCATION",
+          years: "2024 – 2027",
+          title: "B.Tech in Information Technology",
+          place: "MLRITM • Hyderabad, India",
+          detail:
+            "Pursuing Bachelor of Technology in IT with 0 active backlogs, specializing in Java Full Stack, DBMS, and AI systems.",
+        },
+        {
+          index: "02",
+          category: "INTERNSHIP",
+          years: "2025",
+          title: "18-Day eMAX SAP Internship & Global Cert",
+          place: "eMAX Technologies / SAP Global",
+          detail:
+            "Completed 18-day hands-on SAP ABAP internship and earned SAP ABAP Global Certification across DDIC and ERP reporting.",
+        },
+        {
+          index: "03",
+          category: "DISTINCTION",
+          years: "2025",
+          title: "EduSkills AICTE Java Full Stack (Grade O)",
+          place: "EduSkills Foundation • AICTE",
+          detail:
+            "Earned the highest Grade O distinction in end-to-end Java Full Stack development.",
+        },
+        {
+          index: "04",
+          category: "FOUNDER",
+          years: "2025 – PRESENT",
+          title: "Founder — MADX Technologies",
+          place: "Hyderabad, India",
+          detail:
+            "Building MADX AI 2.0 autonomous agent ecosystem alongside OA-Sense AI and HardwareHub.",
+        },
+        {
+          index: "05",
+          category: "EDUCATION",
+          years: "2021 – 2024",
+          title: "Diploma in ECE",
+          place: "Ratnapuri Institute of Technology",
+          detail:
+            "Completed 3-year Diploma in Electronics & Communication Engineering with strong hardware-software fundamentals.",
+        },
+        {
+          index: "06",
+          category: "EDUCATION",
+          years: "2021",
+          title: "Secondary School Certificate (SSC)",
+          place: "St. Don Bosco High School",
+          detail:
+            "Completed secondary education with strong mathematics and analytical skills.",
+        },
+      ],
+
+      certifications: [
+        "SAP ABAP Global Certification",
+        "18-Day eMAX SAP Internship Certificate",
+        "EduSkills AICTE Java Full Stack (Grade O)",
+        "ServiceNow Platform Certification",
+        "NPTEL Academic Certification",
+        "EF SET English Proficiency & Internshala Trainings",
+      ],
+    };
+
+    /* =====================================================================
+     * INITIALIZATION & DOM RENDERING
+     * ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 1. Populate Hero Background Word Letter-by-Letter
+      const bgWordEl = document.getElementById("hero-bg-word");
+      PORTFOLIO_DATA.profile.heroBgWord.split("").forEach((char, idx) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+        span.className =
+          "bg-gradient-to-b from-cream/20 via-cream/8 to-transparent bg-clip-text text-transparent";
+        if (!prefersReducedMotion) {
+          span.style.animation = `heroLetterUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 0.05}s both`;
+        }
+        bgWordEl.appendChild(span);
+      });
+
+      // 2. Live IST Clock in Hero Top-Right
+      const clockEl = document.getElementById("hero-live-clock");
+      function updateISTClock() {
+        try {
+          const timeStr = new Intl.DateTimeFormat("en-IN", {
+            timeZone: PORTFOLIO_DATA.profile.timezone,
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date());
+          clockEl.textContent = `${PORTFOLIO_DATA.profile.city} ${timeStr} IST`;
+        } catch {
+          clockEl.textContent = `${PORTFOLIO_DATA.profile.city} 18:30 IST`;
+        }
+      }
+      updateISTClock();
+      setInterval(updateISTClock, 30000);
+
+      // 3. Populate Hero Stats & Socials
+      const heroStatsEl = document.getElementById("hero-stats-list");
+      heroStatsEl.innerHTML = PORTFOLIO_DATA.heroStats
+        .map(
+          (s) => `
+          <div class="flex items-center justify-between gap-4 py-3.5">
+            <span class="font-display text-2xl sm:text-3xl tracking-wide text-fire">${s.value}</span>
+            <span class="whitespace-pre-line text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted">${s.label}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const socialButtonsHTML = `
+        <a href="${PORTFOLIO_DATA.profile.socials.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 bg-ink-2/90 text-cream transition hover:border-fire hover:bg-fire hover:text-ink">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="${PORTFOLIO_DATA.profile.socials.github}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 bg-ink-2/90 text-cream transition hover:border-fire hover:bg-fire hover:text-ink">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href="mailto:${PORTFOLIO_DATA.profile.email}" aria-label="Email" class="flex h-10 w-10 items-center justify-center rounded-full border border-cream/15 bg-ink-2/90 text-cream transition hover:border-fire hover:bg-fire hover:text-ink">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+      `;
+      document.getElementById("hero-socials").innerHTML = socialButtonsHTML;
+      document.getElementById("contact-socials").innerHTML = socialButtonsHTML;
+
+      // 4. Mobile Navigation Menu
+      const mobileOverlay = document.getElementById("mobile-menu-overlay");
+      const mobileItemsContainer = document.getElementById("mobile-nav-items");
+      const navSections = ["about", "achievements", "projects", "skills", "contact"];
+      mobileItemsContainer.innerHTML = navSections
+        .map(
+          (sec, i) => `
+          <a href="#${sec}" class="mobile-nav-link group flex items-baseline gap-4">
+            <span class="font-mono text-xs text-fire">0${i + 1}</span>
+            <span class="font-display text-5xl uppercase tracking-tight text-cream transition-colors group-hover:text-fire">${sec}</span>
+          </a>
+        `
+        )
+        .join("");
+
+      document.getElementById("mobile-menu-open").addEventListener("click", () => {
+        mobileOverlay.classList.remove("hidden");
+        mobileOverlay.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      });
+      const closeMobileMenu = () => {
+        mobileOverlay.classList.add("hidden");
+        mobileOverlay.classList.remove("flex");
+        document.body.style.overflow = "";
+      };
+      document.getElementById("mobile-menu-close").addEventListener("click", closeMobileMenu);
+      mobileOverlay.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      // Active Section IntersectionObserver for Floating Pill Navbar
+      const navLinks = document.querySelectorAll(".nav-link");
+      navSections.forEach((secId) => {
+        const el = document.getElementById(secId);
+        if (!el) return;
+        const obs = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((nl) => {
+                const isMatch = nl.dataset.navTarget === secId;
+                nl.classList.toggle("text-fire", isMatch);
+                nl.classList.toggle("text-cream/80", !isMatch);
+                const dot = nl.querySelector(".nav-dot");
+                if (dot) dot.classList.toggle("hidden", !isMatch);
+              });
+            }
+          },
+          { rootMargin: "-35% 0px -45% 0px" }
+        );
+        obs.observe(el);
+      });
+
+      // 5. Interactive Halftone Glowing Dot Portrait Canvas
+      (function initHalftonePortrait() {
+        const slot = document.getElementById("portrait-slot");
+        const canvas = document.getElementById("portrait-canvas");
+        const ctx = canvas.getContext("2d");
+        if (!slot || !canvas || !ctx) return;
+
+        let width = 340;
+        let height = 400;
+        let particles = [];
+        let isVisible = true;
+        const mouse = { x: -9999, y: -9999, active: false };
+
+        function createParticles(w, h) {
+          const off = document.createElement("canvas");
+          off.width = w;
+          off.height = h;
+          const octx = off.getContext("2d");
+          const cx = w * 0.5;
+          const cy = h * 0.48;
+          const s = Math.min(w, h) / 360;
+
+          // Outer & inner geometric rings
+          octx.strokeStyle = "rgba(255,255,255,0.24)";
+          octx.lineWidth = 9 * s;
+          octx.beginPath();
+          octx.arc(cx, cy - 8 * s, 138 * s, 0, Math.PI * 2);
+          octx.stroke();
+
+          octx.strokeStyle = "rgba(255,255,255,0.38)";
+          octx.lineWidth = 3 * s;
+          octx.beginPath();
+          octx.arc(cx, cy - 8 * s, 118 * s, -0.35, Math.PI + 0.35);
+          octx.stroke();
+
+          // Stylized Developer Bust Silhouette
+          const grad = octx.createRadialGradient(
+            cx,
+            cy - 36 * s,
+            10 * s,
+            cx,
+            cy + 20 * s,
+            155 * s
+          );
+          grad.addColorStop(0, "rgba(255,255,255,1)");
+          grad.addColorStop(0.58, "rgba(255,255,255,0.82)");
+          grad.addColorStop(1, "rgba(255,255,255,0.18)");
+          octx.fillStyle = grad;
+
+          // Head
+          octx.beginPath();
+          octx.ellipse(cx, cy - 44 * s, 42 * s, 52 * s, 0, 0, Math.PI * 2);
+          octx.fill();
+
+          // Hair contour
+          octx.beginPath();
+          octx.ellipse(cx, cy - 68 * s, 45 * s, 32 * s, -0.08, Math.PI, Math.PI * 2);
+          octx.fill();
+
+          // Neck
+          octx.fillRect(cx - 16 * s, cy + 2 * s, 32 * s, 28 * s);
+
+          // Shoulders
+          octx.beginPath();
+          octx.moveTo(cx - 115 * s, cy + 135 * s);
+          octx.quadraticCurveTo(cx - 108 * s, cy + 44 * s, cx - 34 * s, cy + 26 * s);
+          octx.lineTo(cx + 34 * s, cy + 26 * s);
+          octx.quadraticCurveTo(cx + 108 * s, cy + 44 * s, cx + 115 * s, cy + 135 * s);
+          octx.closePath();
+          octx.fill();
+
+          // Collar cutout
+          octx.globalCompositeOperation = "destination-out";
+          octx.beginPath();
+          octx.moveTo(cx - 20 * s, cy + 26 * s);
+          octx.lineTo(cx, cy + 78 * s);
+          octx.lineTo(cx + 20 * s, cy + 26 * s);
+          octx.closePath();
+          octx.fill();
+          octx.globalCompositeOperation = "source-over";
+
+          // Chest core node
+          octx.fillStyle = "rgba(255,255,255,0.95)";
+          octx.beginPath();
+          octx.arc(cx, cy + 54 * s, 7 * s, 0, Math.PI * 2);
+          octx.fill();
+
+          const data = octx.getImageData(0, 0, w, h).data;
+          const step = w < 300 ? 6 : 5;
+          const arr = [];
+          for (let y = 0; y < h; y += step) {
+            for (let x = 0; x < w; x += step) {
+              const a = data[(y * w + x) * 4 + 3] / 255;
+              if (a > 0.12) {
+                const b = Math.min(1, a * 1.1);
+                const r = Math.round(224 + b * 24);
+                const g = Math.round(34 + Math.pow(b, 1.6) * 165);
+                const bl = Math.round(45 + Math.pow(b, 2.1) * 145);
+                const spread = prefersReducedMotion ? 0 : 95;
+                arr.push({
+                  ox: x,
+                  oy: y,
+                  x: x + (Math.random() - 0.5) * spread,
+                  y: y + (Math.random() - 0.5) * spread,
+                  vx: 0,
+                  vy: 0,
+                  size: (1.15 + b * 2.05) * (w < 300 ? 0.88 : 1),
+                  color: `rgba(${r},${g},${bl},${0.45 + b * 0.55})`,
+                  phase: Math.random() * Math.PI * 2,
+                });
+              }
+            }
+          }
+          return arr;
+        }
+
+        function resizeCanvas() {
+          const rect = slot.getBoundingClientRect();
+          width = Math.max(240, Math.floor(rect.width));
+          height = Math.max(280, Math.floor(rect.height));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          particles = createParticles(width, height);
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        const visObs = new IntersectionObserver(
+          ([entry]) => {
+            isVisible = entry.isIntersecting;
+          },
+          { threshold: 0.05 }
+        );
+        visObs.observe(slot);
+
+        const updateMouse = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const cx = e.touches ? e.touches[0].clientX : e.clientX;
+          const cy = e.touches ? e.touches[0].clientY : e.clientY;
+          mouse.x = cx - rect.left;
+          mouse.y = cy - rect.top;
+          mouse.active = true;
+        };
+        const clearMouse = () => {
+          mouse.active = false;
+          mouse.x = -9999;
+          mouse.y = -9999;
+        };
+
+        canvas.addEventListener("mousemove", updateMouse);
+        canvas.addEventListener("touchmove", updateMouse, { passive: true });
+        canvas.addEventListener("mouseleave", clearMouse);
+        canvas.addEventListener("touchend", clearMouse);
+
+        let t = 0;
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isVisible) return;
+
+          t += prefersReducedMotion ? 0 : 0.025;
+          ctx.clearRect(0, 0, width, height);
+          const radius = 74;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!prefersReducedMotion) {
+              const tx = p.ox + Math.cos(t + p.phase) * 1.1;
+              const ty = p.oy + Math.sin(t * 0.9 + p.phase) * 1.3;
+
+              if (mouse.active) {
+                const dx = p.x - mouse.x;
+                const dy = p.y - mouse.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < radius * radius && d2 > 0.01) {
+                  const d = Math.sqrt(d2);
+                  const force = ((radius - d) / radius) * 4.5;
+                  p.vx += (dx / d) * force;
+                  p.vy += (dy / d) * force;
+                }
+              }
+
+              p.vx += (tx - p.x) * 0.09;
+              p.vy += (ty - p.y) * 0.09;
+              p.vx *= 0.78;
+              p.vy *= 0.78;
+              p.x += p.vx;
+              p.y += p.vy;
+            } else {
+              p.x = p.ox;
+              p.y = p.oy;
+            }
+
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        animate();
+      })();
+
+      // 6. Infinite Marquee Strip
+      const topMarquee = document.getElementById("top-marquee-track");
+      const repeatedMarquee = [
+        ...PORTFOLIO_DATA.marqueeItems,
+        ...PORTFOLIO_DATA.marqueeItems,
+        ...PORTFOLIO_DATA.marqueeItems,
+      ];
+      topMarquee.innerHTML = repeatedMarquee
+        .map(
+          (item) => `
+          <div class="flex items-center gap-8">
+            <span class="font-display text-xl sm:text-2xl uppercase tracking-wider text-cream">${item}</span>
+            <span class="h-2 w-2 rounded-full bg-fire"></span>
+          </div>
+        `
+        )
+        .join("");
+
+      // 7. About Section Word-by-Word Scroll Reveal + Info Grid
+      const aboutSentenceEl = document.getElementById("about-reveal-sentence");
+      document.getElementById("about-bio-text").textContent = PORTFOLIO_DATA.about.bio;
+      document.getElementById("about-github-link").href = PORTFOLIO_DATA.profile.socials.github;
+
+      const aboutWords = PORTFOLIO_DATA.about.revealSentence.split(" ");
+      aboutSentenceEl.innerHTML = aboutWords
+        .map((w) => {
+          const isFire = w.startsWith("*") && w.endsWith("*");
+          const clean = isFire ? w.slice(1, -1) : w;
+          return `<span class="about-word inline-block mr-[0.26em] transition-opacity duration-200 ${
+            isFire ? "font-serif italic font-normal text-fire text-[1.12em]" : "text-cream"
+          }" style="opacity: ${prefersReducedMotion ? 1 : 0.2}">${clean}</span>`;
+        })
+        .join("");
+
+      const wordEls = aboutSentenceEl.querySelectorAll(".about-word");
+      const aboutSection = document.getElementById("about");
+
+      function updateAboutWords() {
+        if (prefersReducedMotion) return;
+        const rect = aboutSection.getBoundingClientRect();
+        const winH = window.innerHeight;
+        const raw = (winH * 0.85 - rect.top) / (winH * 0.7);
+        const progress = Math.max(0, Math.min(1, raw));
+        wordEls.forEach((el, idx) => {
+          const threshold = (idx / wordEls.length) * 0.9;
+          el.style.opacity = progress >= threshold ? "1" : "0.2";
+        });
+      }
+      window.addEventListener("scroll", updateAboutWords, { passive: true });
+      updateAboutWords();
+
+      document.getElementById("about-info-grid").innerHTML = PORTFOLIO_DATA.about.infoGrid
+        .map(
+          (item) => `
+          <div class="bg-ink-2 p-6 transition-colors hover:bg-[#171313]">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">${item.label}</p>
+            <p class="mt-2 text-base sm:text-lg font-medium text-cream">${item.value}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      // 8. The Numbers Strip with Count-Up Animation
+      const numbersGrid = document.getElementById("numbers-grid");
+      numbersGrid.innerHTML = PORTFOLIO_DATA.numbers
+        .map(
+          (n, idx) => `
+          <div class="number-card flex flex-col justify-between p-5 sm:p-6 transition-all duration-700 opacity-0 translate-y-6" style="transition-delay: ${idx * 80}ms">
+            <span class="font-mono text-xs text-fire">${n.index}</span>
+            <div class="number-val my-4 font-display text-4xl sm:text-5xl tracking-tight text-cream" data-idx="${idx}">
+              ${n.numericTarget === null ? n.displayText : `0${n.suffix}`}
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-muted">${n.description}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const numbersSection = document.getElementById("numbers");
+      const numObs = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          numObs.disconnect();
+
+          numbersGrid.querySelectorAll(".number-card").forEach((c) => {
+            c.classList.remove("opacity-0", "translate-y-6");
+          });
+
+          const valEls = numbersGrid.querySelectorAll(".number-val");
+          if (prefersReducedMotion) {
+            valEls.forEach((el, i) => {
+              el.textContent = PORTFOLIO_DATA.numbers[i].displayText;
+            });
+            return;
+          }
+
+          const start = performance.now();
+          const dur = 1100;
+          function tick(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            valEls.forEach((el, i) => {
+              const item = PORTFOLIO_DATA.numbers[i];
+              if (item.numericTarget !== null) {
+                el.textContent = `${Math.round(item.numericTarget * eased)}${item.suffix}`;
+              }
+            });
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        },
+        { threshold: 0.25 }
+      );
+      numObs.observe(numbersSection);
+
+      // 9. Think -> Build -> Ship Sticky Scroll Story
+      const storySection = document.getElementById("story-section");
+      const storyWordEl = document.getElementById("story-step-word");
+      const storyLabelEl = document.getElementById("story-step-label");
+      const storyLineEl = document.getElementById("story-step-line");
+      const storyCardsEl = document.getElementById("story-floating-cards");
+      const storyProgressEl = document.getElementById("story-progress-bar");
+      const storyPills = document.querySelectorAll(".story-pill");
+      const storyRailLabels = document.querySelectorAll(".story-rail-label");
+      let currentStoryIdx = -1;
+
+      function renderStoryStep(idx) {
+        if (idx === currentStoryIdx) return;
+        currentStoryIdx = idx;
+        const step = PORTFOLIO_DATA.storySteps[idx];
+        storyLabelEl.textContent = step.label;
+        storyWordEl.textContent = step.word;
+        storyLineEl.textContent = step.line;
+
+        const positions = [
+          "-translate-x-4 -translate-y-24 sm:-translate-x-36 sm:-translate-y-28 -rotate-3",
+          "translate-x-4 -translate-y-24 sm:translate-x-36 sm:-translate-y-24 rotate-3",
+          "hidden sm:block sm:-translate-x-40 sm:translate-y-28 rotate-2",
+          "hidden sm:block sm:translate-x-40 sm:translate-y-24 -rotate-2",
+        ];
+
+        storyCardsEl.innerHTML = step.cards
+          .map(
+            (c, i) => `
+            <div
+              class="w-[155px] sm:w-[225px] rounded-2xl border border-cream/12 bg-ink-2/90 p-3.5 sm:p-4 shadow-2xl backdrop-blur-md transition-all duration-500 ${positions[i]}"
+              style="${prefersReducedMotion ? "" : `animation: floatSlow ${4 + i * 0.5}s ease-in-out ${i * 0.3}s infinite alternate;`}"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-fire">${c.tag}</span>
+                <span class="h-1.5 w-1.5 rounded-full bg-fire"></span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm font-medium text-cream">${c.title}</p>
+              <p class="mt-1 font-mono text-[10px] text-muted">${c.meta}</p>
+            </div>
+          `
+          )
+          .join("");
+
+        storyPills.forEach((pill, pIdx) => {
+          const active = pIdx === idx;
+          pill.className = active
+            ? "story-pill rounded-full bg-fire px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-cream transition"
+            : "story-pill rounded-full border border-cream/15 bg-ink-2 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition hover:text-cream";
+        });
+
+        storyRailLabels.forEach((lbl, rIdx) => {
+          lbl.classList.toggle("text-cream", rIdx === idx);
+          lbl.classList.toggle("text-muted", rIdx !== idx);
+        });
+      }
+
+      renderStoryStep(0);
+
+      function updateStoryOnScroll() {
+        const rect = storySection.getBoundingClientRect();
+        const scrollable = storySection.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const scrolled = Math.max(0, Math.min(scrollable, -rect.top));
+        const ratio = scrolled / scrollable;
+        storyProgressEl.style.width = `${Math.max(10, ratio * 100)}%`;
+
+        if (ratio < 0.34) renderStoryStep(0);
+        else if (ratio < 0.68) renderStoryStep(1);
+        else renderStoryStep(2);
+      }
+      window.addEventListener("scroll", updateStoryOnScroll, { passive: true });
+
+      document.querySelectorAll("[data-story-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.storyJump);
+          renderStoryStep(idx);
+          const scrollable = storySection.offsetHeight - window.innerHeight;
+          const target =
+            window.scrollY +
+            storySection.getBoundingClientRect().top +
+            scrollable * (idx === 0 ? 0.05 : idx === 1 ? 0.45 : 0.85);
+          window.scrollTo({ top: target, behavior: "smooth" });
+        });
+      });
+
+      // 10. Achievements Bento Grid + Keyboard-Accessible Gallery Modal
+      const achGrid = document.getElementById("achievements-grid");
+      achGrid.innerHTML = PORTFOLIO_DATA.achievements
+        .map((ach, idx) => {
+          const colSpan =
+            idx === 0
+              ? "md:col-span-7 min-h-[300px]"
+              : idx === 1
+              ? "md:col-span-5 min-h-[300px]"
+              : "md:col-span-6 min-h-[250px]";
+          return `
+            <button
+              type="button"
+              data-ach-idx="${idx}"
+              class="ach-card group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-cream/10 bg-ink-2 p-6 sm:p-8 text-left transition-all duration-300 hover:-translate-y-1 hover:border-fire/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fire ${colSpan}"
+            >
+              <div aria-hidden="true" class="pointer-events-none absolute -right-12 -bottom-12 h-48 w-48 rounded-full bg-fire/15 blur-2xl transition-transform duration-500 group-hover:scale-125"></div>
+              <div class="relative z-10 flex items-center justify-between gap-3">
+                <span class="rounded-full bg-fire px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream">${ach.badge}</span>
+                <span class="font-mono text-xs text-fire">${ach.date}</span>
+              </div>
+              <div class="relative z-10 my-6">
+                <h3 class="font-display text-2xl sm:text-4xl uppercase leading-tight text-cream transition-colors group-hover:text-fire">${ach.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-muted">${ach.shortLine}</p>
+              </div>
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-cream/10 pt-4 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+                <span>📍 ${ach.venue}</span>
+                <span class="text-cream group-hover:text-fire">${ach.slides.length} SLIDE${ach.slides.length > 1 ? "S" : ""} ↗</span>
+              </div>
+            </button>
+          `;
+        })
+        .join("");
+
+      const achModal = document.getElementById("achievement-modal");
+      let activeAch = null;
+      let activeSlide = 0;
+
+      function renderAchModalSlide() {
+        if (!activeAch) return;
+        const slide = activeAch.slides[activeSlide];
+        document.getElementById("ach-modal-badge").textContent = activeAch.badge;
+        document.getElementById("ach-modal-meta").textContent = `${activeAch.date} • ${activeAch.venue}`;
+        document.getElementById("ach-modal-title").textContent = activeAch.title;
+        document.getElementById("ach-slide-counter").textContent = `CREDENTIAL ${activeSlide + 1} / ${activeAch.slides.length}`;
+        document.getElementById("ach-slide-title").textContent = slide.title;
+        document.getElementById("ach-slide-subtitle").textContent = slide.subtitle;
+        document.getElementById("ach-slide-highlights").innerHTML = slide.highlights
+          .map((h) => `<li class="flex items-start gap-2.5"><span class="text-fire font-bold">✓</span><span>${h}</span></li>`)
+          .join("");
+        document.getElementById("ach-slide-caption").textContent = `“${slide.caption}”`;
+
+        document.getElementById("ach-modal-dots").innerHTML = activeAch.slides
+          .map(
+            (_, dIdx) => `
+            <button type="button" data-ach-dot="${dIdx}" aria-label="Slide ${dIdx + 1}" class="h-2 rounded-full transition-all ${
+              dIdx === activeSlide ? "w-6 bg-fire" : "w-2 bg-cream/25"
+            }"></button>
+          `
+          )
+          .join("");
+
+        document.querySelectorAll("[data-ach-dot]").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            activeSlide = Number(dot.dataset.achDot);
+            renderAchModalSlide();
+          });
+        });
+      }
+
+      function openAchModal(idx) {
+        activeAch = PORTFOLIO_DATA.achievements[idx];
+        activeSlide = 0;
+        renderAchModalSlide();
+        achModal.classList.remove("hidden");
+        achModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeAchModal() {
+        activeAch = null;
+        achModal.classList.add("hidden");
+        achModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      achGrid.querySelectorAll(".ach-card").forEach((btn) => {
+        btn.addEventListener("click", () => openAchModal(Number(btn.dataset.achIdx)));
+      });
+      document.getElementById("ach-modal-close").addEventListener("click", closeAchModal);
+      achModal.addEventListener("click", (e) => {
+        if (e.target === achModal) closeAchModal();
+      });
+      document.getElementById("ach-prev-btn").addEventListener("click", () => {
+        if (!activeAch) return;
+        activeSlide = (activeSlide - 1 + activeAch.slides.length) % activeAch.slides.length;
+        renderAchModalSlide();
+      });
+      document.getElementById("ach-next-btn").addEventListener("click", () => {
+        if (!activeAch) return;
+        activeSlide = (activeSlide + 1) % activeAch.slides.length;
+        renderAchModalSlide();
+      });
+
+      // 11. Stacking Project Cards + Case-Study Modal
+      const projectsStack = document.getElementById("projects-stack");
+      projectsStack.innerHTML = PORTFOLIO_DATA.projects
+        .map(
+          (proj, idx) => `
+          <article
+            data-proj-card="${idx}"
+            style="top: ${92 + idx * 18}px"
+            class="project-stack-card lg:sticky rounded-[2rem] border border-cream/12 bg-ink-2 p-6 sm:p-8 lg:p-10 shadow-[0_-14px_45px_rgba(0,0,0,0.8)] transition-transform duration-200"
+          >
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div class="order-2 lg:order-1 lg:col-span-6">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="rounded-full bg-fire px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream">${proj.badge}</span>
+                  <span class="font-mono text-xs text-muted">${proj.index} / 0${PORTFOLIO_DATA.projects.length}</span>
+                </div>
+                <h3 class="mt-4 font-display text-4xl sm:text-5xl uppercase leading-none text-cream">${proj.name}</h3>
+                <p class="mt-2 font-serif italic text-xl sm:text-2xl text-fire">${proj.subtitle}</p>
+                <p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">${proj.description}</p>
+                <div class="mt-5 flex flex-wrap gap-2">
+                  ${proj.tech
+                    .map(
+                      (t) =>
+                        `<span class="rounded-full border border-cream/12 bg-ink/70 px-3 py-1 font-mono text-[11px] text-cream/90">${t}</span>`
+                    )
+                    .join("")}
+                </div>
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                  <button type="button" data-open-casestudy="${idx}" class="btn-primary">
+                    <span>Case study</span>
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Fake Browser Window Preview -->
+              <div class="order-1 lg:order-2 lg:col-span-6">
+                <div class="overflow-hidden rounded-2xl border border-cream/12 bg-ink">
+                  <div class="flex items-center justify-between border-b border-cream/10 bg-[#171313] px-4 py-2.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2.5 w-2.5 rounded-full bg-fire"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                      <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-muted">${proj.windowTitle}</span>
+                    <span class="w-8"></span>
+                  </div>
+                  <div class="relative p-5 sm:p-6">
+                    <div aria-hidden="true" class="pointer-events-none absolute -top-10 right-0 h-44 w-44 rounded-full bg-fire/20 blur-3xl"></div>
+                    <div class="flex items-center justify-between border-b border-cream/10 pb-3">
+                      <div>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-fire">SYSTEM OVERVIEW</p>
+                        <p class="font-display text-2xl uppercase text-cream">${proj.name}</p>
+                      </div>
+                      <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>VERIFIED
+                      </span>
+                    </div>
+                    <div class="mt-4 grid grid-cols-3 gap-2.5">
+                      ${proj.metrics
+                        .map(
+                          (m) => `
+                          <div class="rounded-xl border border-cream/10 bg-ink-2 p-3">
+                            <p class="font-mono text-[9px] uppercase tracking-wider text-muted">${m.k}</p>
+                            <p class="mt-1 text-xs sm:text-sm font-semibold text-cream">${m.v}</p>
+                          </div>
+                        `
+                        )
+                        .join("")}
+                    </div>
+                    <div class="mt-4 rounded-xl border border-cream/10 bg-ink-2/80 p-3.5 font-mono text-[10px] text-muted">
+                      <div class="flex items-center justify-between text-cream/70">
+                        <span>ARCHITECTURE PIPELINE</span>
+                        <span class="text-fire">ACTIVE</span>
+                      </div>
+                      <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                        ${proj.tech
+                          .slice(0, 4)
+                          .map(
+                            (step, sIdx) =>
+                              `<span class="rounded bg-ink px-2 py-0.5 text-cream">${step}</span>${
+                                sIdx < 3 ? '<span class="text-fire">→</span>' : ""
+                              }`
+                          )
+                          .join("")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      // Subtle scale-down effect on stacked cards behind on desktop
+      const stackCards = document.querySelectorAll(".project-stack-card");
+      function updateProjectStackScale() {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          stackCards.forEach((c) => {
+            c.style.transform = "";
+            c.style.filter = "";
+          });
+          return;
+        }
+        stackCards.forEach((card, idx) => {
+          const nextCard = stackCards[idx + 1];
+          if (!nextCard) return;
+          const rect = card.getBoundingClientRect();
+          const nextRect = nextCard.getBoundingClientRect();
+          const overlap = Math.max(0, Math.min(1, (rect.bottom - nextRect.top) / rect.height));
+          const scale = 1 - overlap * 0.035;
+          const brightness = 1 - overlap * 0.22;
+          card.style.transform = `scale(${scale.toFixed(4)})`;
+          card.style.filter = `brightness(${brightness.toFixed(2)})`;
+        });
+      }
+      window.addEventListener("scroll", updateProjectStackScale, { passive: true });
+
+      // Case Study Modal Logic
+      const projModal = document.getElementById("project-modal");
+      let activeProjectIdx = 0;
+
+      function openProjectModal(idx) {
+        activeProjectIdx = idx;
+        const p = PORTFOLIO_DATA.projects[idx];
+        document.getElementById("proj-modal-category").textContent = p.caseStudy.category;
+        document.getElementById("proj-modal-title").textContent = p.name;
+        document.getElementById("proj-modal-subtitle").textContent = p.subtitle;
+        document.getElementById("proj-modal-problem").textContent = p.caseStudy.problem;
+        document.getElementById("proj-modal-built").textContent = p.caseStudy.built;
+        document.getElementById("proj-modal-role").textContent = p.caseStudy.role;
+        document.getElementById("proj-modal-results").textContent = p.caseStudy.results;
+        document.getElementById("proj-modal-github").href = p.github;
+        document.getElementById("proj-modal-tech").innerHTML = p.tech
+          .map(
+            (t) =>
+              `<span class="rounded-full border border-cream/15 bg-ink px-3 py-1 font-mono text-xs text-cream">${t}</span>`
+          )
+          .join("");
+
+        projModal.classList.remove("hidden");
+        projModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProjectModal() {
+        projModal.classList.add("hidden");
+        projModal.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-casestudy]").forEach((btn) => {
+        btn.addEventListener("click", () => openProjectModal(Number(btn.dataset.openCasestudy)));
+      });
+      document.getElementById("proj-modal-close").addEventListener("click", closeProjectModal);
+      projModal.addEventListener("click", (e) => {
+        if (e.target === projModal) closeProjectModal();
+      });
+      document.getElementById("proj-modal-next").addEventListener("click", () => {
+        openProjectModal((activeProjectIdx + 1) % PORTFOLIO_DATA.projects.length);
+      });
+
+      // Global Keyboard Navigation for Modals
+      window.addEventListener("keydown", (e) => {
+        if (!achModal.classList.contains("hidden")) {
+          if (e.key === "Escape") closeAchModal();
+          if (e.key === "ArrowRight" && activeAch) {
+            activeSlide = (activeSlide + 1) % activeAch.slides.length;
+            renderAchModalSlide();
+          }
+          if (e.key === "ArrowLeft" && activeAch) {
+            activeSlide = (activeSlide - 1 + activeAch.slides.length) % activeAch.slides.length;
+            renderAchModalSlide();
+          }
+        }
+        if (!projModal.classList.contains("hidden") && e.key === "Escape") {
+          closeProjectModal();
+        }
+      });
+
+      // 12. How I Work (Education Timeline, Skill Cloud, 5-Step Process)
+      document.getElementById("education-timeline").innerHTML = PORTFOLIO_DATA.education
+        .map(
+          (edu) => `
+          <div class="relative">
+            <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-fire shadow-[0_0_10px_#E0222D]"></span>
+            <span class="font-mono text-xs uppercase tracking-[0.16em] text-fire">${edu.years}</span>
+            <h4 class="mt-1 text-lg sm:text-xl font-semibold text-cream">${edu.degree}</h4>
+            <p class="mt-0.5 text-sm font-medium text-cream/85">${edu.institution}</p>
+            <p class="mt-1 text-xs sm:text-sm text-muted">${edu.detail}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("skill-cloud").innerHTML = PORTFOLIO_DATA.skillCloud
+        .map(
+          (sk) =>
+            `<span class="rounded-full border border-cream/15 bg-ink-2 px-4 py-2 font-mono text-xs uppercase tracking-wider text-cream transition-colors hover:border-fire hover:text-fire">${sk}</span>`
+        )
+        .join("");
+
+      const processGrid = document.getElementById("process-steps-grid");
+      processGrid.innerHTML = PORTFOLIO_DATA.processSteps
+        .map(
+          (st) => `
+          <div class="relative rounded-2xl border border-cream/10 bg-ink-2 p-5">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-fire font-mono text-xs font-bold text-cream">${st.num}</span>
+            <h4 class="mt-4 font-display text-2xl uppercase tracking-wide text-cream">${st.title}</h4>
+            <p class="mt-2 text-xs sm:text-sm leading-relaxed text-muted">${st.desc}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const processObs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            document.getElementById("process-line-fill").style.width = "100%";
+            processObs.disconnect();
+          }
+        },
+        { threshold: 0.3 }
+      );
+      processObs.observe(processGrid);
+
+      // 13. Skills Accordion (Java & Web Full Stack open by default) + Crossed Ribbons
+      let openSkillId = "02";
+      const accordionEl = document.getElementById("skills-accordion");
+
+      function renderSkillsAccordion() {
+        accordionEl.innerHTML = PORTFOLIO_DATA.skillGroups
+          .map((grp) => {
+            const isOpen = grp.id === openSkillId;
+            return `
+              <div class="py-5 sm:py-6">
+                <button
+                  type="button"
+                  data-skill-acc="${grp.id}"
+                  aria-expanded="${isOpen}"
+                  class="flex w-full items-center justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fire"
+                >
+                  <div class="flex items-baseline gap-4 sm:gap-8">
+                    <span class="font-mono text-xs text-fire">${grp.id}</span>
+                    <span class="font-display text-2xl sm:text-4xl uppercase tracking-wide transition-colors ${
+                      isOpen ? "text-fire" : "text-cream hover:text-fire"
+                    }">${grp.area}</span>
+                  </div>
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                    isOpen ? "rotate-180 border-fire bg-fire text-cream" : "border-cream/15 text-cream"
+                  }">
+                    ↓
+                  </span>
+                </button>
+                ${
+                  isOpen
+                    ? `<div class="mt-5 grid grid-cols-1 gap-6 pl-8 sm:pl-12 lg:grid-cols-12">
+                        <p class="text-sm leading-relaxed text-muted lg:col-span-5">${grp.description}</p>
+                        <div class="flex flex-wrap gap-2 lg:col-span-7">
+                          ${grp.tools
+                            .map(
+                              (t) =>
+                                `<span class="rounded-full border border-cream/15 bg-ink-2 px-3.5 py-1.5 font-mono text-xs text-cream">${t}</span>`
+                            )
+                            .join("")}
+                        </div>
+                      </div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        accordionEl.querySelectorAll("[data-skill-acc]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.skillAcc;
+            openSkillId = openSkillId === id ? "" : id;
+            renderSkillsAccordion();
+          });
+        });
+      }
+      renderSkillsAccordion();
+
+      const repeatedCrossed = [
+        ...PORTFOLIO_DATA.crossedSkills,
+        ...PORTFOLIO_DATA.crossedSkills,
+        ...PORTFOLIO_DATA.crossedSkills,
+      ];
+      document.getElementById("crossed-ribbon-1").innerHTML = repeatedCrossed
+        .map(
+          (s) => `
+          <div class="flex items-center gap-6">
+            <span class="font-display text-xl sm:text-2xl uppercase tracking-wider text-ink">${s}</span>
+            <span class="h-2 w-2 rounded-full bg-ink"></span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("crossed-ribbon-2").innerHTML = repeatedCrossed
+        .map(
+          (s) => `
+          <div class="flex items-center gap-6">
+            <span class="font-display text-xl sm:text-2xl uppercase tracking-wider text-transparent" style="-webkit-text-stroke: 1px #F2ECE1;">${s}</span>
+            <span class="h-2 w-2 rounded-full bg-fire"></span>
+          </div>
+        `
+        )
+        .join("");
+
+      // 14. MADX Technologies Ecosystem List
+      document.getElementById("madx-modules-list").innerHTML = PORTFOLIO_DATA.madxModules
+        .map(
+          (m) => `
+          <div class="group flex items-start justify-between gap-4 py-3.5 transition-transform duration-200 hover:translate-x-2">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-xs text-fire">${m.num}</span>
+              <div>
+                <p class="font-semibold text-cream transition-colors group-hover:text-fire">${m.name}</p>
+                <p class="text-xs text-muted">${m.desc}</p>
+              </div>
+            </div>
+            <span class="text-muted transition-colors group-hover:text-fire">↗</span>
+          </div>
+        `
+        )
+        .join("");
+
+      // 15. Light Paper Journey Cards + Scroll-Linked Horizontal Translation on Desktop
+      const journeyTrack = document.getElementById("journey-cards-track");
+      const journeyCardsHTML = PORTFOLIO_DATA.journey
+        .map(
+          (j) => `
+          <article class="relative flex w-[300px] sm:w-[390px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl bg-ink p-6 sm:p-8 text-cream shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="rounded-full bg-fire px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-cream">${j.category}</span>
+                <span class="font-mono text-xs text-muted">${j.years}</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl sm:text-3xl uppercase leading-tight text-cream">${j.title}</h3>
+              <p class="mt-1.5 font-mono text-xs uppercase tracking-wider text-fire">${j.place}</p>
+              <p class="mt-4 text-sm leading-relaxed text-muted">${j.detail}</p>
+            </div>
+            <div class="mt-8 flex items-end justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">MILESTONE</span>
+              <span aria-hidden="true" class="font-display text-6xl leading-none text-cream/10 select-none">${j.index}</span>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      const certCardHTML = `
+        <article class="flex w-[310px] sm:w-[410px] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-ink/20 bg-paper p-6 sm:p-8 text-ink">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-fire">CERTIFICATIONS</span>
+            <h3 class="mt-3 font-display text-3xl uppercase text-ink">VERIFIED CREDENTIALS.</h3>
+            <ul class="mt-5 space-y-3">
+              ${PORTFOLIO_DATA.certifications
+                .map(
+                  (c) =>
+                    `<li class="flex items-start gap-2.5 text-sm font-medium text-ink/90"><span class="font-bold text-fire">✓</span><span>${c}</span></li>`
+                )
+                .join("")}
+            </ul>
+          </div>
+          <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/60">
+            READY FOR 2027 SOFTWARE ENGINEERING ROLES
+          </p>
+        </article>
+      `;
+
+      journeyTrack.innerHTML = journeyCardsHTML + certCardHTML;
+
+      const journeyOuter = document.getElementById("journey-scroll-outer");
+      function updateJourneyHorizontalScroll() {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          journeyTrack.style.transform = "";
+          return;
+        }
+        const rect = journeyOuter.getBoundingClientRect();
+        const scrollable = journeyOuter.offsetHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const scrolled = Math.max(0, Math.min(scrollable, -rect.top));
+        const ratio = scrolled / scrollable;
+        const maxShift = Math.max(0, journeyTrack.scrollWidth - journeyTrack.parentElement.clientWidth);
+        journeyTrack.style.transform = `translateX(${-ratio * maxShift}px)`;
+      }
+      window.addEventListener("scroll", updateJourneyHorizontalScroll, { passive: true });
+      window.addEventListener("resize", updateJourneyHorizontalScroll);
+
+      // 16. Contact Copy Email (using document.execCommand fallback for iframe safety) + Mailto Form
+      const copyBtn = document.getElementById("copy-email-btn");
+      const copyText = document.getElementById("copy-email-text");
+      copyBtn.addEventListener("click", () => {
+        const email = PORTFOLIO_DATA.profile.email;
+        const tempInput = document.createElement("textarea");
+        tempInput.value = email;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+        } catch {}
+        document.body.removeChild(tempInput);
+
+        copyText.textContent = "COPIED ✓";
+        copyBtn.classList.add("border-emerald-400", "text-emerald-300");
+        setTimeout(() => {
+          copyText.textContent = "COPY";
+          copyBtn.classList.remove("border-emerald-400", "text-emerald-300");
+        }, 2000);
+      });
+
+      const contactForm = document.getElementById("contact-form");
+      const statusEl = document.getElementById("contact-form-status");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("sender-name").value.trim();
+        const msgVal = document.getElementById("sender-message").value.trim();
+        if (!nameVal || !msgVal) {
+          statusEl.textContent = "Please fill in both your name and message before sending.";
+          statusEl.classList.remove("hidden");
+          return;
+        }
+        statusEl.classList.add("hidden");
+        const subject = encodeURIComponent(`Portfolio enquiry from ${nameVal}`);
+        const body = encodeURIComponent(msgVal);
+        window.location.href = `mailto:${PORTFOLIO_DATA.profile.email}?subject=${subject}&body=${body}`;
+      });
+
+      // 17. Offline "Ask SM.AI" Floating Chatbot (Zero External APIs)
+      const smaiToggle = document.getElementById("smai-toggle");
+      const smaiPanel = document.getElementById("smai-panel");
+      const smaiClose = document.getElementById("smai-close");
+      const smaiMessages = document.getElementById("smai-messages");
+      const smaiForm = document.getElementById("smai-form");
+      const smaiInput = document.getElementById("smai-input");
+      let smaiOpen = false;
+      let smaiTyping = false;
+
+      function appendSmaiMessage(sender, text, action) {
+        const wrapper = document.createElement("div");
+        wrapper.className = `flex flex-col ${sender === "user" ? "items-end" : "items-start"}`;
+        const bubble = document.createElement("div");
+        bubble.className =
+          sender === "user"
+            ? "max-w-[85%] rounded-2xl bg-fire px-3.5 py-2.5 leading-relaxed text-cream"
+            : "max-w-[85%] rounded-2xl border border-cream/10 bg-ink px-3.5 py-2.5 leading-relaxed text-cream/90";
+        bubble.textContent = text;
+        wrapper.appendChild(bubble);
+
+        if (action) {
+          const jumpBtn = document.createElement("a");
+          jumpBtn.href = action.href;
+          jumpBtn.className =
+            "mt-1.5 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-fire hover:underline";
+          jumpBtn.textContent = `${action.label} ↗`;
+          jumpBtn.addEventListener("click", () => {
+            smaiOpen = false;
+            smaiPanel.classList.add("hidden");
+            smaiPanel.classList.remove("flex");
+          });
+          wrapper.appendChild(jumpBtn);
+        }
+
+        smaiMessages.appendChild(wrapper);
+        smaiMessages.scrollTop = smaiMessages.scrollHeight;
+      }
+
+      appendSmaiMessage(
+        "bot",
+        "Hi! I'm SM.AI, an offline guide to Nooka Sai Madhav's portfolio. Ask me about his projects, skills, SAP & EduSkills certifications, education, or how to get in touch.",
+        null
+      );
+
+      function getSmaiReply(query) {
+        const q = query.toLowerCase();
+        if (
+          q.includes("project") ||
+          q.includes("oa-sense") ||
+          q.includes("madx") ||
+          q.includes("hardwarehub") ||
+          q.includes("food") ||
+          q.includes("recipe") ||
+          q.includes("built")
+        ) {
+          return {
+            text: "Madhav has built 5 key projects: (1) OA-Sense AI — non-X-ray early osteoarthritis risk screening using MediaPipe Pose, Quality Gate & LogisticRegression; (2) MADX AI 2.0 — autonomous AI agent creator ecosystem; (3) HardwareHub — responsive storefront with WhatsApp ordering; (4) Online Food Ordering System; and (5) Food Recipe Rating Prediction using ML.",
+            action: { label: "Explore Projects", href: "#projects" },
+          };
+        }
+        if (
+          q.includes("cert") ||
+          q.includes("sap") ||
+          q.includes("abap") ||
+          q.includes("grade o") ||
+          q.includes("eduskills") ||
+          q.includes("achieve") ||
+          q.includes("codevita") ||
+          q.includes("intern")
+        ) {
+          return {
+            text: "Madhav holds an SAP ABAP Global Certification (with an 18-day eMAX SAP Internship), Grade O in EduSkills AICTE Java Full Stack, TCS CodeVita participation, plus ServiceNow, NPTEL, EF SET, and Internshala certifications.",
+            action: { label: "View Achievements", href: "#achievements" },
+          };
+        }
+        if (
+          q.includes("skill") ||
+          q.includes("tech") ||
+          q.includes("stack") ||
+          q.includes("java") ||
+          q.includes("python") ||
+          q.includes("react")
+        ) {
+          return {
+            text: "His core toolkit includes Java Full Stack (Core Java, Spring Boot, JDBC, REST APIs, SQL), Python (Scikit-Learn, MediaPipe, Pandas), TypeScript, React, Tailwind CSS, and SAP ABAP.",
+            action: { label: "Inspect Skills", href: "#skills" },
+          };
+        }
+        if (
+          q.includes("edu") ||
+          q.includes("college") ||
+          q.includes("mlritm") ||
+          q.includes("study") ||
+          q.includes("backlog") ||
+          q.includes("diploma") ||
+          q.includes("2027")
+        ) {
+          return {
+            text: "Madhav is pursuing his B.Tech in Information Technology at MLRITM, Hyderabad (2024–2027) with 0 active backlogs, after completing his Diploma in ECE at Ratnapuri Institute of Technology (2021–2024).",
+            action: { label: "See Journey & Education", href: "#journey" },
+          };
+        }
+        if (
+          q.includes("contact") ||
+          q.includes("email") ||
+          q.includes("hire") ||
+          q.includes("linkedin") ||
+          q.includes("github")
+        ) {
+          return {
+            text: `You can reach Madhav at ${PORTFOLIO_DATA.profile.email} or connect via LinkedIn and GitHub. He is open to 2027 Software Engineer & Java Full Stack roles.`,
+            action: { label: "Go to Contact", href: "#contact" },
+          };
+        }
+        if (q.includes("who") || q.includes("about") || q.includes("hi") || q.includes("hello")) {
+          return {
+            text: "Nooka Sai Madhav is a Hyderabad-based B.Tech IT student at MLRITM (2024–2027), Java Full Stack & AI Developer, and founder of MADX Technologies.",
+            action: { label: "Read About Me", href: "#about" },
+          };
+        }
+        return {
+          text: "I only know what's on this page. Try asking about projects, certifications, skills, education, or how to get in touch.",
+          action: null,
+        };
+      }
+
+      function handleUserQuestion(raw) {
+        const text = raw.trim();
+        if (!text || smaiTyping) return;
+        appendSmaiMessage("user", text, null);
+        smaiInput.value = "";
+        smaiTyping = true;
+
+        const typingBubble = document.createElement("div");
+        typingBubble.className =
+          "inline-flex items-center gap-1 rounded-2xl border border-cream/10 bg-ink px-3.5 py-2.5";
+        typingBubble.innerHTML =
+          '<span class="h-1.5 w-1.5 rounded-full bg-fire animate-bounce"></span><span class="h-1.5 w-1.5 rounded-full bg-fire animate-bounce [animation-delay:150ms]"></span><span class="h-1.5 w-1.5 rounded-full bg-fire animate-bounce [animation-delay:300ms]"></span>';
+        smaiMessages.appendChild(typingBubble);
+        smaiMessages.scrollTop = smaiMessages.scrollHeight;
+
+        setTimeout(() => {
+          typingBubble.remove();
+          const reply = getSmaiReply(text);
+          appendSmaiMessage("bot", reply.text, reply.action);
+          smaiTyping = false;
+        }, 600);
+      }
+
+      smaiForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleUserQuestion(smaiInput.value);
+      });
+
+      document.querySelectorAll(".smai-chip").forEach((chip) => {
+        chip.addEventListener("click", () => handleUserQuestion(chip.dataset.smaiQ));
+      });
+
+      function toggleSmai(forceState) {
+        smaiOpen = typeof forceState === "boolean" ? forceState : !smaiOpen;
+        smaiPanel.classList.toggle("hidden", !smaiOpen);
+        smaiPanel.classList.toggle("flex", smaiOpen);
+        if (smaiOpen) smaiInput.focus();
+      }
+
+      smaiToggle.addEventListener("click", () => toggleSmai());
+      smaiClose.addEventListener("click", () => toggleSmai(false));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && smaiOpen) toggleSmai(false);
+      });
+
+      // Appear after scrolling past 70% of the first screen
+      function updateSmaiVisibility() {
+        const show = window.scrollY > window.innerHeight * 0.7 || smaiOpen;
+        smaiToggle.classList.toggle("opacity-100", show);
+        smaiToggle.classList.toggle("translate-y-0", show);
+        smaiToggle.classList.toggle("pointer-events-none", !show);
+        smaiToggle.classList.toggle("opacity-0", !show);
+        smaiToggle.classList.toggle("translate-y-4", !show);
+      }
+      window.addEventListener("scroll", updateSmaiVisibility, { passive: true });
+      updateSmaiVisibility();
+    });
+  </script>
+</body>
+</html>
